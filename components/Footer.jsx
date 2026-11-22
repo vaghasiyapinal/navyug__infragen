@@ -26,7 +26,8 @@ export default function Footer() {
               <Link href="/" className="footer-link">Home</Link>
               <Link href="/about" className="footer-link">About Us</Link>
               <Link href="/products" className="footer-link">Products &amp; Solutions</Link>
-              <Link href="/services" className="footer-link">Services &amp; Turnkey Infra</Link>
+              <Link href="/services" className="footer-link">Services</Link>
+              <Link href="/infrastructure" className="footer-link">Infrastructure</Link>
               <Link href="/projects" className="footer-link">Notable Projects</Link>
               <Link href="/sustainability" className="footer-link">Sustainability</Link>
               <Link href="/contact" className="footer-link">Contact Us</Link>
@@ -36,9 +37,10 @@ export default function Footer() {
           <div>
             <div className="footer-col-title">Operations &amp; QA</div>
             <div className="footer-links">
-              <Link href="/services#manufacturing" className="footer-link">Manufacturing Units</Link>
-              <Link href="/services#laboratory" className="footer-link">In-House Laboratory</Link>
-              <Link href="/services#retaining-wall" className="footer-link">Retaining Wall Erection</Link>
+              <Link href="/infrastructure#locations" className="footer-link">Our Locations</Link>
+              <Link href="/infrastructure#production-capability" className="footer-link">Production Capability</Link>
+              <Link href="/infrastructure#quality-assurance" className="footer-link">Quality Assurance</Link>
+              <Link href="/services#re-wall" className="footer-link">RE Wall Erection</Link>
               <Link href="/services#fuel-stations" className="footer-link">Fuel Stations</Link>
               <Link href="/about#certifications" className="footer-link">Certifications &amp; ISI</Link>
               <Link href="/projects#clientele" className="footer-link">Prestigious Clientele</Link>

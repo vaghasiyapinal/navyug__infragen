@@ -7,6 +7,7 @@ export default function sitemap() {
     { url: `${baseUrl}/about`, priority: 0.9, changeFrequency: 'monthly' },
     { url: `${baseUrl}/products`, priority: 0.9, changeFrequency: 'weekly' },
     { url: `${baseUrl}/services`, priority: 0.85, changeFrequency: 'monthly' },
+    { url: `${baseUrl}/infrastructure`, priority: 0.85, changeFrequency: 'monthly' },
     { url: `${baseUrl}/projects`, priority: 0.85, changeFrequency: 'weekly' },
     { url: `${baseUrl}/sustainability`, priority: 0.8, changeFrequency: 'monthly' },
     { url: `${baseUrl}/contact`, priority: 0.8, changeFrequency: 'monthly' },
