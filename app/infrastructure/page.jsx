@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import LocationsShowcase from '../../components/LocationsShowcase';
+import SampleRequestButton from '../../components/SampleRequestButton';
 
 export const metadata = {
   title: 'Infrastructure | Plant Locations, Quality Assurance & Production Capability',
@@ -10,36 +12,51 @@ export const metadata = {
 
 const locations = [
   {
+    num: '01',
     city: 'Morbi',
+    img: '/assets/images/manufacturing/factory-complex.jpeg',
+    badge: 'Head Office',
     state: 'Gujarat',
     tag: 'Head Office & Main Plant',
     desc: 'State-of-the-art automated block plants and heavy Columbia Machine production lines.',
   },
   {
+    num: '02',
     city: 'Ahmedabad',
+    img: '/assets/images/about/factory-exterior.jpeg',
     state: 'Gujarat',
     tag: 'Manufacturing Unit',
     desc: 'High-capacity precast production and central regional distribution facility.',
   },
   {
+    num: '03',
     city: 'Indore',
+    img: '/assets/images/manufacturing/assembly-shed.jpeg',
     state: 'Madhya Pradesh',
     tag: 'Regional Unit',
     desc: 'Serving precast supply and project execution across Madhya Pradesh and central India.',
   },
   {
+    num: '04',
     city: 'Jodhpur',
+    img: '/assets/images/retaining-wall/long-retaining-wall.jpeg',
     state: 'Rajasthan',
     tag: 'Regional Unit',
     desc: 'Supporting highway, RE wall and paving projects across western Rajasthan.',
   },
   {
+    num: '05',
     city: 'Bhilwara',
+    img: '/assets/images/manufacturing/material-hoppers.jpeg',
     state: 'Rajasthan',
     tag: 'Regional Unit',
     desc: 'Supporting supply and site execution for projects across central and southern Rajasthan.',
   },
 ];
+
+const stateCounts = Object.entries(
+  locations.reduce((acc, l) => ({ ...acc, [l.state]: (acc[l.state] || 0) + 1 }), {})
+);
 
 const labTests = [
   {
@@ -157,23 +174,16 @@ export default function InfrastructurePage() {
             <p>Strategically placed units for faster supply and on-site execution across western and central India.</p>
           </div>
 
-          <div className="locations-grid">
-            {locations.map((loc, i) => (
-              <div className="value-card location-card" key={loc.city}>
-                <div className="value-num">LOCATION / {String(i + 1).padStart(2, '0')}</div>
-                <div className="location-pin">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  <span>{loc.state}</span>
-                </div>
-                <h4>{loc.city}</h4>
-                <span className="location-tag">{loc.tag}</span>
-                <p>{loc.desc}</p>
+          <div className="location-states" aria-label="Units by state">
+            {stateCounts.map(([state, count]) => (
+              <div className="location-state-chip" key={state}>
+                <strong>{count}</strong>
+                <span>{state}</span>
               </div>
             ))}
           </div>
+
+          <LocationsShowcase locations={locations} />
         </div>
       </section>
 
@@ -258,6 +268,7 @@ export default function InfrastructurePage() {
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
               <Link href="/services" className="btn btn-outline-white">Our Services</Link>
               <Link href="/contact" className="btn btn-primary">Contact Us</Link>
+              <SampleRequestButton className="btn btn-white" />
             </div>
           </div>
         </div>

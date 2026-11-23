@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import SampleRequestButton from './SampleRequestButton';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -73,6 +74,7 @@ export default function Header() {
             <Link href="/contact" className="btn btn-primary btn-sm">
               Get in Touch
             </Link>
+            <SampleRequestButton className="btn btn-secondary btn-sm" />
             <button 
               className={`mobile-toggle ${mobileOpen ? 'active' : ''}`}
               onClick={toggleMobile}
@@ -104,6 +106,14 @@ export default function Header() {
           <Link href="/contact" className="btn btn-primary" style={{ width: '100%' }}>
             LET'S BUILD SOMETHING LASTING
           </Link>
+          <SampleRequestButton
+            className="btn btn-secondary"
+            style={{ width: '100%', marginTop: '0.75rem' }}
+            onClick={() => {
+              setMobileOpen(false);
+              document.body.style.overflow = '';
+            }}
+          />
         </div>
       </div>
     </>

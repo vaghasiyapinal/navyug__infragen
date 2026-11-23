@@ -41,7 +41,7 @@ export default function ProjectsPage() {
       metric: 'Zero Cement Made • Low Carbon Footprint',
     },
     {
-      category: 'smart-cities',
+      category: 'institutions',
       image: '/assets/images/manufacturing/stacked-pallets-yard.jpeg',
       badge: 'Industrial Mega-Project',
       location: 'Kutch, Gujarat • 2015',
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
       metric: '5,00,000 sq.ft. in 70 Days • 400 Skilled Workers',
     },
     {
-      category: 'smart-cities',
+      category: 'institutions',
       image: '/assets/images/gallery/grid-tree-basin-paving.jpeg',
       badge: 'Smart City',
       location: 'Dholera, Gujarat',
@@ -59,7 +59,7 @@ export default function ProjectsPage() {
       metric: 'Custom Non-Standard Chequered Tiles for L&T',
     },
     {
-      category: 'ports smart-cities',
+      category: 'ports',
       image: '/assets/images/projects/container-yard-expansive-1.jpeg',
       badge: 'Logistics & Cargo',
       location: 'Vadodara, Gujarat',
@@ -86,7 +86,16 @@ export default function ProjectsPage() {
       metric: '8 Bridges • Lengths 3–8 km Each • RE Wall Supply & Apply',
     },
     {
-      category: 'public',
+      category: 'petroleum',
+      image: '/assets/images/fuel-stations/completed-fuel-station.jpeg',
+      badge: 'Petroleum Sector',
+      location: 'Pan-India Retail Outlets',
+      title: 'PETROLEUM RETAIL FORECOURTS',
+      description: 'Approved paving and turnkey construction partner for IndianOil, Bharat Petroleum, HPCL, Reliance, Jio-bp and Nayara Energy, delivering forecourt paving, dispenser islands, laser bedding and canopy integration to oil PSU safety standards.',
+      metric: '400+ Retail Forecourts • 30+ Turnkey Stations',
+    },
+    {
+      category: 'institutions',
       image: '/assets/images/gallery/multi-color-promenade.jpeg',
       badge: 'High-Speed Execution',
       location: 'Morbi, Gujarat',
@@ -104,7 +113,7 @@ export default function ProjectsPage() {
       metric: '120mm Thickness • M55 High-Strength Grade',
     },
     {
-      category: 'public',
+      category: 'institutions',
       image: '/assets/images/gallery/star-gateway-entrance.jpeg',
       badge: 'Indian Railways',
       location: '31 Railway Stations Across India',
@@ -113,7 +122,7 @@ export default function ProjectsPage() {
       metric: '31 Railway Stations in 3 Years • Tactile Safety Tiles',
     },
     {
-      category: 'public',
+      category: 'institutions',
       image: '/assets/images/gallery/circular-garden-cobbles.jpeg',
       badge: 'Cultural Heritage',
       location: 'Pan-India Pilgrimage Hubs & Institutions',

@@ -6,6 +6,7 @@ import '../css/sections.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import LightboxModal from '../components/LightboxModal';
+import SampleRequestModal from '../components/SampleRequestModal';
 
 export const metadata = {
   metadataBase: new URL('https://navyuginfragen.com'),
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
         </main>
         <Footer />
         <LightboxModal />
+        <SampleRequestModal />
       </body>
     </html>
   );

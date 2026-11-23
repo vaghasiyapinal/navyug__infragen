@@ -946,37 +946,331 @@
 /* --------------------------------------------------------------------------
    11b. INFRASTRUCTURE LOCATIONS
    -------------------------------------------------------------------------- */
-.locations-grid {
+.location-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.location-state-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1rem 0.45rem 0.45rem;
+  background: var(--color-bg-warm);
+  border: var(--border-subtle);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.location-state-chip strong {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-family-mono);
+  font-size: 0.85rem;
+}
+
+.locations-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 5fr 7fr;
   gap: 1.5rem;
 }
 
-.location-card .value-num {
-  margin-bottom: 1rem;
+.locations-regional {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.location-num {
+  font-family: var(--font-family-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-primary);
 }
 
 .location-pin {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-primary);
-  margin-bottom: 0.5rem;
 }
 
-.location-tag {
-  display: inline-block;
-  align-self: flex-start;
+.location-role {
+  font-family: var(--font-family-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: var(--border-subtle);
+}
+
+/* Regional cards (clickable) */
+.location-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: #FFFFFF;
   border: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  animation: locCardIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--color-primary);
+  transform: scaleY(0.35);
+  transform-origin: top;
+  transition: transform var(--transition-base);
+}
+
+.location-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.location-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(226, 129, 28, 0.35);
+}
+
+.location-card:hover::before,
+.location-card:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.location-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.location-card-top .location-pin {
+  background: var(--color-primary-subtle);
+  padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  margin-bottom: 0.85rem;
+}
+
+.location-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.location-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.location-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.location-card:hover .location-card-cta,
+.location-card:focus-visible .location-card-cta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (hover: none) {
+  .location-card-cta {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Featured location card */
+.location-hq {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-dark-900);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-card);
+  animation: locFeatureIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.location-hq img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  animation: locImgIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.location-hq:hover img {
+  transform: scale(1.04);
+}
+
+.location-hq::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 20, 23, 0.2) 0%, rgba(18, 20, 23, 0.75) 45%, rgba(18, 20, 23, 0.96) 100%);
+}
+
+.location-hq-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 5rem 2.25rem 2.25rem;
+  min-height: 460px;
+}
+
+.location-hq-body > * {
+  animation: locTextIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.location-hq-body > *:nth-child(2) { animation-delay: 0.05s; }
+.location-hq-body > *:nth-child(3) { animation-delay: 0.1s; }
+.location-hq-body > *:nth-child(4) { animation-delay: 0.15s; }
+.location-hq-body > *:nth-child(5) { animation-delay: 0.2s; }
+
+.location-hq-badge {
+  position: absolute;
+  z-index: 2;
+  top: 1.5rem;
+  left: 2.25rem;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+}
+
+.location-hq .location-num {
+  font-size: 4rem;
+  -webkit-text-stroke-color: var(--color-primary-light);
+}
+
+.location-hq .location-pin {
+  color: var(--color-primary-light);
+}
+
+.location-hq h3 {
+  font-size: 2.5rem;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.location-hq .location-role {
+  color: var(--color-gray-300);
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.location-hq p {
+  color: var(--color-gray-200);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@keyframes locFeatureIn {
+  from { opacity: 0; transform: translateX(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes locImgIn {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@keyframes locTextIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes locCardIn {
+  from { opacity: 0; transform: translateX(-40px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .location-hq,
+  .location-hq img,
+  .location-hq-body > *,
+  .location-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .locations-layout {
+    grid-template-columns: 1fr;
+  }
+  .location-hq-body {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .locations-regional {
+    grid-template-columns: 1fr;
+  }
+  .location-hq-body {
+    padding: 4.5rem 1.75rem 1.75rem;
+    min-height: 340px;
+  }
+  .location-hq-badge {
+    left: 1.75rem;
+  }
+  .location-hq h3 {
+    font-size: 2rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
