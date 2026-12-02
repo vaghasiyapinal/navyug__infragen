@@ -30,6 +30,22 @@ export default function Header() {
     document.body.style.overflow = nextState ? 'hidden' : '';
   };
 
+  const closeMobile = () => {
+    setMobileOpen(false);
+    document.body.style.overflow = '';
+  };
+
+  // Escape closes the drawer
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && closeMobile();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
+  // 'Get in Touch' lands on the Get in Touch / Procurement section of the contact page
+  const CONTACT_HREF = '/contact#get-in-touch';
+
   const navItems = [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
@@ -71,7 +87,7 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <Link href="/contact" className="btn btn-primary btn-sm">
+            <Link href={CONTACT_HREF} className="btn btn-primary btn-sm">
               Get in Touch
             </Link>
             <SampleRequestButton className="btn btn-secondary btn-sm" />
@@ -90,29 +106,42 @@ export default function Header() {
       </header>
 
       {/* Mobile Drawer */}
-      <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`} id="mobile-drawer">
+      <div
+        className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}
+        id="mobile-drawer"
+        aria-hidden={!mobileOpen}
+      >
+        <div className="mobile-drawer-head">
+          <Link href="/" className="brand-logo-wrap" aria-label="Navyug Infragen Home" onClick={closeMobile}>
+            <img src="/assets/images/branding/navyug-logo-full.jpeg" alt="Navyug Infragen Private Limited" className="brand-logo" />
+          </Link>
+          <button type="button" className="mobile-drawer-close" onClick={closeMobile} aria-label="Close navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
         <div className="mobile-nav-links">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`mobile-nav-link ${isActive(item.href) ? 'active' : ''}`}
+              onClick={closeMobile}
             >
               {item.label} <span>&rarr;</span>
             </Link>
           ))}
         </div>
         <div className="mobile-drawer-cta">
-          <Link href="/contact" className="btn btn-primary" style={{ width: '100%' }}>
-            LET'S BUILD SOMETHING LASTING
+          <Link href={CONTACT_HREF} className="btn btn-primary" style={{ width: '100%' }} onClick={closeMobile}>
+            Get in Touch
           </Link>
           <SampleRequestButton
             className="btn btn-secondary"
             style={{ width: '100%', marginTop: '0.75rem' }}
-            onClick={() => {
-              setMobileOpen(false);
-              document.body.style.overflow = '';
-            }}
+            onClick={closeMobile}
           />
         </div>
       </div>

@@ -88,7 +88,7 @@ export default function ContactPage() {
         <div className="container">
           <div className="contact-grid">
             <div className="contact-info-col">
-              <div>
+              <div id="get-in-touch" className="contact-anchor">
                 <div className="section-tag">GET IN TOUCH / PROCUREMENT</div>
                 <h2>Direct Factory &amp; Corporate Access</h2>
                 <p>

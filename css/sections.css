@@ -1968,8 +1968,16 @@ body {
 }
 
 @media (max-width: 600px) {
-  .header-actions .btn {
+  /* Phones: keep 'Get in Touch' in the header; Sample Request lives in the menu drawer. */
+  .header-actions .btn-secondary {
     display: none;
+  }
+  .header-actions .btn-primary {
+    display: inline-flex;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
   .brand-logo {
     height: 38px;
@@ -2157,4 +2165,47 @@ body {
 .contact-card a {
   color: var(--color-primary);
   text-decoration: none;
+}
+
+/* ---- Mobile drawer: top bar with logo + close (X) ------------------------ */
+.mobile-drawer {
+  padding-top: 1rem;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.mobile-drawer-close {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mobile-drawer-close:hover,
+.mobile-drawer-close:focus-visible {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: rotate(90deg);
+  outline: none;
+}
+
+/* ---- Contact page anchor: clear the fixed header ----------------------- */
+.contact-anchor {
+  scroll-margin-top: 110px;
 }
