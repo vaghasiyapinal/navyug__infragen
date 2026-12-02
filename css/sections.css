@@ -1905,3 +1905,256 @@
   }
 }
 
+
+/* ==========================================================================
+   RESPONSIVE FIXES (site-wide)
+   ========================================================================== */
+
+/* Safety net: nothing should ever make the page scroll sideways. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Grid columns are minmax(auto, 1fr) by default, so one wide child (a long
+   button, an email address) can force the whole column wider than the phone.
+   Let grid children shrink. */
+.about-grid > *,
+.sustainability-grid > *,
+.cert-grid > *,
+.manufacturing-lead-grid > *,
+.contact-grid > *,
+.locations-layout > *,
+.fuel-stations-grid > *,
+.footer-top-grid > *,
+.products-grid > *,
+.projects-grid > * {
+  min-width: 0;
+}
+
+.contact-card p,
+.footer-brand p,
+.footer-links {
+  overflow-wrap: anywhere;
+}
+
+/* ---- Header ------------------------------------------------------------ */
+.brand-logo-wrap {
+  flex-shrink: 0;
+}
+
+.nav-link {
+  white-space: nowrap;
+}
+
+/* The full menu (8 links + 2 buttons) needs ~1360px; below that use the drawer. */
+@media (max-width: 1360px) {
+  .nav-links {
+    display: none;
+  }
+  .mobile-toggle {
+    display: flex;
+  }
+  .header-actions {
+    gap: 0.75rem;
+  }
+}
+
+/* Tablets still have room for the two header buttons next to the menu icon. */
+@media (min-width: 601px) and (max-width: 992px) {
+  .header-actions .btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-actions .btn {
+    display: none;
+  }
+  .brand-logo {
+    height: 38px;
+  }
+}
+
+/* ---- Buttons ----------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* Long labels ("View all 10 landmark projects & galleries") must wrap. */
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    letter-spacing: 0.08em;
+  }
+  .cta-banner-box .btn,
+  .hero-ctas .btn {
+    width: 100%;
+  }
+}
+
+/* ---- Sections ---------------------------------------------------------- */
+@media (max-width: 992px) {
+  .sustainability-media img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+  .sustainability-banner {
+    padding: 2rem 1.25rem;
+  }
+  .sustainability-content h2 {
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
+  }
+  .sustainability-media img {
+    height: 220px;
+  }
+  .contact-card {
+    padding: 1.25rem;
+  }
+  .contact-form-wrap {
+    padding: 1.5rem 1.25rem;
+  }
+  .cta-banner-box > div:last-child {
+    width: 100%;
+  }
+}
+
+/* Stats read better as a 2-up grid than a long single column on phones. */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+  }
+  .stat-item {
+    padding-left: 0.9rem;
+  }
+  .stat-number {
+    font-size: 2.1rem;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---- Footer addresses & GSTIN ------------------------------------------ */
+.footer-address-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr;
+  gap: 1.5rem;
+  margin: 3rem 0 2rem;
+  padding: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.footer-address {
+  display: flex;
+  gap: 0.75rem;
+  min-width: 0;
+  font-style: normal;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--color-gray-300);
+}
+
+.footer-address > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer-address strong {
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.footer-address-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(226, 129, 28, 0.15);
+  color: var(--color-primary-light);
+}
+
+.footer-compliance {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-gstin {
+  font-family: var(--font-family-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-light);
+}
+
+.footer-compliance a {
+  color: var(--color-gray-200);
+  text-decoration: none;
+}
+
+.footer-compliance a:hover {
+  color: var(--color-primary-light);
+}
+
+@media (max-width: 992px) {
+  .footer-address-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-compliance {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-address-strip {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
+
+.contact-address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.contact-address + .contact-address {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: var(--border-subtle);
+}
+
+.contact-address strong {
+  color: var(--color-text-main);
+  margin-bottom: 0.2rem;
+}
+
+.contact-card a {
+  color: var(--color-primary);
+  text-decoration: none;
+}

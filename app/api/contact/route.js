@@ -14,7 +14,7 @@ export async function POST(request) {
       );
     }
 
-    const recipientEmail = process.env.RECIPIENT_EMAIL || 'ruchibudhelia1@gmail.com';
+    const recipientEmail = process.env.RECIPIENT_EMAIL || 'navyug.infragen@gmail.com';
     const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     // HTML Email Template for Navyug Infragen

@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import ContactForm from '../../components/ContactForm';
+import { COMPANY } from '../../lib/company';
 
 export const metadata = {
   title: 'Contact Us & Tender Inquiries | Morbi & Ahmedabad Facilities',
-  description: 'Connect with Navyug Infragen for precast concrete procurement, RE retaining walls, fuel station turnkey construction, and commercial quotes across India. Delivered directly to ruchibudhelia1@gmail.com.',
+  description: 'Connect with Navyug Infragen for precast concrete procurement, RE retaining walls, fuel station turnkey construction, and commercial quotes across India. Delivered directly to navyug.infragen@gmail.com.',
   alternates: {
     canonical: 'https://navyuginfragen.com/contact',
   },
@@ -31,12 +32,16 @@ export default function ContactPage() {
         '@type': 'LocalBusiness',
         name: 'Navyug Infragen Private Limited',
         image: 'https://navyuginfragen.com/assets/images/branding/navyug-logo-full.jpeg',
-        address: {
+        email: COMPANY.email,
+        taxID: COMPANY.gstin,
+        address: COMPANY.addresses.map((a) => ({
           '@type': 'PostalAddress',
-          addressLocality: 'Morbi',
-          addressRegion: 'Gujarat',
+          streetAddress: a.street,
+          addressLocality: a.locality,
+          addressRegion: a.region,
+          postalCode: a.postalCode,
           addressCountry: 'IN',
-        },
+        })),
       },
     ],
   };
@@ -99,10 +104,12 @@ export default function ContactPage() {
                   </svg>
                   Manufacturing Facilities
                 </h4>
-                <p>
-                  <strong>Morbi Unit:</strong> State-of-the-art automated block plants and heavy Columbia machine lines.<br />
-                  <strong>Ahmedabad Unit:</strong> High-capacity precast and central regional distribution facilities.
-                </p>
+                {COMPANY.addresses.map((a) => (
+                  <address className="contact-address" key={a.id}>
+                    <strong>{a.label}</strong>
+                    {a.lines.map((l) => <span key={l}>{l}</span>)}
+                  </address>
+                ))}
               </div>
 
               <div className="contact-card">
@@ -115,6 +122,7 @@ export default function ContactPage() {
                 </h4>
                 <p>
                   <strong>Corporate Identity:</strong> Navyug Infragen Private Limited<br />
+                  <strong>GSTIN:</strong> {COMPANY.gstin}<br />
                   <strong>Group of Companies:</strong> Hi Tech Engineers &amp; Navyug Tiles<br />
                   <strong>Establishment:</strong> 1964 (64 Years of Expertise)<br />
                   <strong>ISI Certification:</strong> CM/L - 7900132116 (IS 15658)<br />
@@ -130,7 +138,7 @@ export default function ContactPage() {
                   Corporate Communications
                 </h4>
                 <p>
-                  <strong>Inquiry Routing:</strong> ruchibudhelia1@gmail.com<br />
+                  <strong>Email:</strong> <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><br />
                   <strong>Response Window:</strong> Within 24 Business Hours<br />
                   <strong>Project Dispatch:</strong> Pan-India Freight Support
                 </p>

@@ -98,7 +98,7 @@ export default function ContactForm() {
         success: true,
         needsActivation: false,
         error: '',
-        message: data.message || 'Thank you! Your inquiry has been sent to ruchibudhelia1@gmail.com.',
+        message: data.message || 'Thank you! Your inquiry has been sent to navyug.infragen@gmail.com.',
       });
 
       // Clear inputs upon success
@@ -135,7 +135,7 @@ export default function ContactForm() {
     <div className="contact-form-wrap">
       <h3 style={{ marginBottom: '0.5rem' }}>Corporate Project Inquiry &amp; Tender RFQ</h3>
       <p className="text-sm" style={{ marginBottom: '2rem' }}>
-        Inquiries are delivered directly to <strong>ruchibudhelia1@gmail.com</strong>.
+        Inquiries are delivered directly to <strong>navyug.infragen@gmail.com</strong>.
       </p>
 
       <form
@@ -359,7 +359,7 @@ export default function ContactForm() {
                 <div>
                   <strong>First-Time Inbox Verification Required:</strong>
                   <p style={{ margin: '0.35rem 0 0 0', color: '#1E3A8A' }}>
-                    FormSubmit has sent a 1-click verification email to <strong>ruchibudhelia1@gmail.com</strong> with the subject <em>&ldquo;FormSubmit: Please activate your form&rdquo;</em>.
+                    FormSubmit has sent a 1-click verification email to <strong>navyug.infragen@gmail.com</strong> with the subject <em>&ldquo;FormSubmit: Please activate your form&rdquo;</em>.
                   </p>
                   <p style={{ margin: '0.35rem 0 0 0', fontSize: '0.86rem', color: '#3B82F6' }}>
                     Please open your email (check Spam / Updates if not in Primary inbox) and click <strong>&ldquo;Activate Form&rdquo;</strong> once. Subsequent submissions will arrive directly in your inbox with no action required!

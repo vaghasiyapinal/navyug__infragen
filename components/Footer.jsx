@@ -1,4 +1,12 @@
 import Link from 'next/link';
+import { COMPANY } from '../lib/company';
+
+const PinIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
 
 export default function Footer() {
   return (
@@ -63,9 +71,29 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="footer-address-strip">
+          {COMPANY.addresses.map((a) => (
+            <address className="footer-address" key={a.id}>
+              <span className="footer-address-icon"><PinIcon /></span>
+              <span>
+                <strong>{a.label}</strong>
+                {a.lines.map((l) => <span key={l}>{l}</span>)}
+              </span>
+            </address>
+          ))}
+          <div className="footer-address footer-compliance">
+            <span>
+              <strong>GSTIN</strong>
+              <span className="footer-gstin">{COMPANY.gstin}</span>
+              <strong style={{ marginTop: '0.75rem' }}>Email</strong>
+              <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+            </span>
+          </div>
+        </div>
+
         <div className="footer-bottom">
           <div>
-            &copy; 1964 &ndash; {new Date().getFullYear()} Navyug Infragen Private Limited. All Rights Reserved.
+            &copy; 1964 &ndash; {new Date().getFullYear()} {COMPANY.legalName}. All Rights Reserved. &nbsp;|&nbsp; GSTIN: {COMPANY.gstin}
           </div>
           <div>
             Precast Concrete Products &amp; Infrastructure Solutions across India.
