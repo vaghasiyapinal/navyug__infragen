@@ -221,7 +221,7 @@ export default function ContactForm() {
           >
             <option value="" disabled>Select Requirement Category</option>
             <option value="Paver Blocks (M-30 to M-55 Grade Heavy Duty)">Paver Blocks (M-30 to M-55 Grade Heavy Duty)</option>
-            <option value="Curb Stones & Highway Border Elements">Curb Stones & Highway Border Elements</option>
+            <option value="Kerb Stones & Highway Border Elements">Kerb Stones & Highway Border Elements</option>
             <option value="RE Blocks (Bridge Retaining Walls Supply & Apply)">RE Blocks (Bridge Retaining Walls Supply & Apply)</option>
             <option value="Fuel Station End-to-End Turnkey Construction">Fuel Station End-to-End Turnkey Construction</option>
             <option value="Zero Cement / Uncarbon Pavers (Sustainable)">Zero Cement / Uncarbon Pavers (Sustainable)</option>

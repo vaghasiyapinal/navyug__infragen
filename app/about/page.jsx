@@ -3,7 +3,7 @@ import StatsCounter from '../../components/StatsCounter';
 
 export const metadata = {
   title: 'About Us | 60+ Years Precast Engineering Heritage',
-  description: 'Established in 1964, Navyug Infragen is a premier Indian manufacturer of precast concrete products, paver blocks, and curb stones with units in Morbi and Ahmedabad.',
+  description: 'Established in 1964, Navyug Infragen is a premier Indian manufacturer of precast concrete products, paver blocks, and kerb stones with units in Morbi and Ahmedabad.',
   alternates: {
     canonical: 'https://navyuginfragen.com/about',
   },
@@ -83,7 +83,10 @@ export default function AboutPage() {
               </div>
 
               <p>
-                Established in 1964, <strong>Navyug Infragen</strong> is a leading and trusted manufacturer of high-quality paver blocks, curb stones, and cement-concrete products with world-class manufacturing units strategically located in <strong>Morbi and Ahmedabad</strong>, Gujarat.
+                We started in <strong>1964</strong>, making <strong>cement terrazzo and mosaic tiles</strong>. With the advent of ceramic and vitrified tiles, the industry shifted, and <strong>Mr. Virag Shah</strong> took the business towards <strong>precast concrete products</strong> such as paver blocks and wall tiles.
+              </p>
+              <p>
+                Today, <strong>Navyug Infragen</strong> is a leading and trusted manufacturer of high-quality paver blocks, kerb stones, and cement-concrete products with world-class manufacturing units strategically located in <strong>Morbi and Ahmedabad</strong>, Gujarat.
               </p>
               <p>
                 Our products are renowned across India for superior durability, structural consistency, and on-schedule nationwide delivery. Both manufacturing units maintain the highest industrial standards, including <strong>fully equipped in-house testing laboratories</strong>, <strong>ISI certification (IS 15658)</strong>, and <strong>ISO-9001 certification</strong>, coupled with stringent safety protocols for our workforce.
@@ -217,7 +220,7 @@ export default function AboutPage() {
               <div className="cert-badges-grid">
                 <div className="cert-badge-card">
                   <img
-                    src="/assets/images/certifications/isi-mark.jpeg"
+                    src="/assets/images/certifications/isi-mark.png"
                     alt="ISI Mark IS 15658"
                     data-lightbox
                     data-caption="ISI Mark Certification (IS 15658, CM/L - 7900132116)"

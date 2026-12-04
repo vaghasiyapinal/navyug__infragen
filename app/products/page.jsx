@@ -1,13 +1,78 @@
 import Link from 'next/link';
 import ProductFilter from '../../components/ProductFilter';
+import SampleRequestButton from '../../components/SampleRequestButton';
+import { CATALOGUE, CATALOGUE_DETAILS, BLOCK_SPECS, STRENGTHS } from '../../lib/products';
 
 export const metadata = {
   title: 'Precast Concrete Products & Paver Blocks | ISI Certified (IS 15658)',
-  description: 'Explore Navyug Infragen\'s certified precast concrete products: heavy-duty paver blocks (M-30 to M-55), curb stones, RE retaining wall blocks, tactile checkered tiles, and zero-cement uncarbon pavers.',
+  description: 'Explore Navyug Infragen\'s certified precast concrete products: heavy-duty paver blocks (M-30 to M-55), kerb stones, RE retaining wall blocks, tactile checkered tiles, and zero-cement uncarbon pavers.',
   alternates: {
     canonical: 'https://navyuginfragen.com/products',
   },
 };
+
+const Check = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+);
+
+function ProductCard({ product }) {
+  const { name, badge, eco, img, imgNote, gallery, spec, description, applications, features } = product;
+  // Cut-out product shots are shown whole; site photos fill the frame.
+  const isShot = img?.includes('/products/catalogue/');
+  return (
+    <div className="product-card">
+      {img ? (
+        <div className={isShot ? 'product-media product-media--shot' : 'product-media'} data-lightbox data-src={img} data-caption={imgNote ? `${name} (${imgNote})` : name}>
+          <img src={img} alt={imgNote ? `${name} (${imgNote})` : name} loading="lazy" />
+          {imgNote && <span className="product-img-note">{imgNote}</span>}
+          <span className={eco ? 'product-badge eco' : 'product-badge'}>{badge}</span>
+        </div>
+      ) : (
+        <div className="product-media product-media--empty">
+          <span>Photo coming soon</span>
+          <span className="product-badge">{badge}</span>
+        </div>
+      )}
+      {gallery && (
+        <div className="product-thumbs">
+          {gallery.map(({ src, label }) => (
+            <button
+              type="button"
+              className="product-thumb"
+              key={src}
+              title={label}
+              data-lightbox
+              data-src={src}
+              data-caption={`${name} – ${label}`}
+            >
+              <img src={src} alt={`${name} – ${label}`} loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="product-info">
+        <h4 className="product-name">{name}</h4>
+        {spec && <div className="product-spec">{spec}</div>}
+        {description && <p>{description}</p>}
+        {applications && (
+          <>
+            <div className="product-subhead">Applications</div>
+            <ul className="product-apps">
+              {applications.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </>
+        )}
+        {features && (
+          <div className="product-meta-list">
+            {features.map((item) => (
+              <div className="product-meta-item" key={item}><Check /><span>{item}</span></div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function ProductsPage() {
   const jsonLd = {
@@ -30,302 +95,21 @@ export default function ProductsPage() {
     ],
   };
 
-  const cementProducts = (
-    <>
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/about/paver-pattern-1.jpeg" data-caption="Paver Blocks - Heavy Duty & Architectural">
-          <img src="/assets/images/about/paver-pattern-1.jpeg" alt="Interlocking Precast Paver Blocks" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
+  const tabs = CATALOGUE.map((category) => ({
+    id: category.id,
+    label: category.label,
+    content: category.groups.map((group) => (
+      <div className="catalogue-group" key={group.title}>
+        <div className="catalogue-group-head">
+          <h3>{group.title}</h3>
+          {group.note && <p>{group.note}</p>}
         </div>
-        <div className="product-info">
-          <h3>Paver Blocks</h3>
-          <p>High-density, precision-molded interlocking concrete paver blocks engineered for high-traffic driveways, container depots, and urban walkways.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>High abrasion resistance &amp; M-50/M-55 options</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>ISI Certified (IS 15658, CM/L - 7900132116)</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Thicknesses: 60mm, 80mm, 100mm, 120mm</span>
-            </div>
-          </div>
+        <div className="products-grid">
+          {group.products.map((product) => <ProductCard product={product} key={product.name} />)}
         </div>
       </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/gallery/grid-tree-basin-paving.jpeg" data-caption="Checkered Tiles - Commercial & Public Sidewalks">
-          <img src="/assets/images/gallery/grid-tree-basin-paving.jpeg" alt="Checkered & Tactile Concrete Tiles" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>Checkered Tiles &amp; Tactile Paving</h3>
-          <p>Textured, anti-slip cement tiles supplied extensively for railway platforms, Dholera Smart City promenades, and commercial footpaths.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Customized non-standard dimensions for L&amp;T</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Tactile blister &amp; directional paving for visually impaired</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Supplied to 31+ Indian Railway Stations</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/manufacturing/curb-stone-curing.jpeg" data-caption="Curb Stones - Road Borders & Channel Elements">
-          <img src="/assets/images/manufacturing/curb-stone-curing.jpeg" alt="Highway Curb Stones" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>Curb Stones &amp; Road Barriers</h3>
-          <p>Heavy-duty edging elements for national highways, urban arterial roadways, flyover medians, and petrol retail outlet boundary demarcations.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>High compressive strength &amp; vehicular impact tolerance</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Engineered drainage, bullnose, and chamfered profiles</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/retaining-wall/re-blocks-conveyor.jpeg" data-caption="RE Blocks - Reinforced Earth Retaining Walls">
-          <img src="/assets/images/retaining-wall/re-blocks-conveyor.jpeg" alt="RE Blocks Reinforced Earth" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>RE Blocks (Reinforced Earth)</h3>
-          <p>Specialized interlocking facing blocks engineered specifically for highway bridge approaches, flyovers, and elevated grade separators.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>NHAI compliant retaining wall systems</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Integrated geogrid anchor loop geometry</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Supplied for 8 bridges in Jalore (3–8 km lengths)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/manufacturing/solid-block-press.jpeg" data-caption="Pre-Cast Blocks & Structural Components">
-          <img src="/assets/images/manufacturing/solid-block-press.jpeg" alt="Pre-Cast Concrete Blocks" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>Pre-Cast Blocks</h3>
-          <p>Factory-controlled precast modular units manufactured with uniform concrete density for high-speed construction cycles.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Rigid dimensional consistency &amp; square edges</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Rapid erection speed for boundary &amp; partition walls</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/manufacturing/columbia-machine.jpeg" data-caption="Construction Solid Blocks - High Volume Plant Production">
-          <img src="/assets/images/manufacturing/columbia-machine.jpeg" alt="Construction Solid Blocks" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>Construction Solid Blocks</h3>
-          <p>Precision-pressed solid masonry units produced on heavy industrial Columbia machine lines for boundary walls and load-bearing structures.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Zero hollow voids, superior load bearing capacity</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Thermal resistance &amp; low mortar consumption</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/gallery/circular-garden-cobbles.jpeg" data-caption="Flag Stones & Cobble Stones - Architectural Plazas">
-          <img src="/assets/images/gallery/circular-garden-cobbles.jpeg" alt="Flag Stones & Cobble Stones" loading="lazy" />
-          <span className="product-badge">Precast Cement</span>
-        </div>
-        <div className="product-info">
-          <h3>Flag Stones &amp; Cobble Stones</h3>
-          <p>Architectural surface pavers tailored for heritage pathways, public plazas, cultural centers, religious Jain Tirths, and luxury driveway landscapes.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Radial fan and rectilinear paving formats</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Multi-color natural stone textures</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-
-  const sustainableProducts = (
-    <>
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/projects/matheran-red-clay-pathway.jpeg" data-caption="Green Pavers (Zero Cement / Uncarbon Pavers)">
-          <img src="/assets/images/projects/matheran-red-clay-pathway.jpeg" alt="Zero Cement Green Pavers" loading="lazy" />
-          <span className="product-badge eco">Zero Cement Made</span>
-        </div>
-        <div className="product-info">
-          <h3>Green Pavers (Uncarbon Pavers)</h3>
-          <p>Groundbreaking low-carbon pavers developed to eliminate traditional Portland cement, drastically reducing embodied carbon footprint in paving projects.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Startup India Recognized Innovation</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Known officially as &ldquo;Uncarbon Pavers&rdquo;</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Substantially lowers embodied CO2</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/projects/matheran-red-clay-overlook.jpeg" data-caption="Red Clay Pavers (Zero Cement) - Eco-Friendly Supply to Matheran">
-          <img src="/assets/images/projects/matheran-red-clay-overlook.jpeg" alt="Red Clay Pavers Zero Cement" loading="lazy" />
-          <span className="product-badge eco">Zero Cement Made</span>
-        </div>
-        <div className="product-info">
-          <h3>Red Clay Pavers (Cement-Free)</h3>
-          <p>Natural red clay formulation manufactured without cement, supplied to preserve the eco-sensitive hill region of Matheran, Maharashtra.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>100% Cement-Free Material Composition</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Preserves natural soil ecology in forest zones</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Supplied for entire Matheran hill station trails</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/products/grass-pavers-hero.jpeg" data-caption="Grass Pavers - Permeable Green Ground Stabilizers">
-          <img src="/assets/images/products/grass-pavers-hero.jpeg" alt="Grass Pavers Permeable" loading="lazy" />
-          <span className="product-badge eco">Eco-Friendly</span>
-        </div>
-        <div className="product-info">
-          <h3>Permeable Grass Pavers</h3>
-          <p>Perforated paver grid design allowing natural grass vegetation growth and unhindered rainwater ground recharge for parking areas and civic gardens.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Permeable stormwater absorption &amp; groundwater recharge</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Prevents urban heat island effects</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/manufacturing/stacked-pallets-yard.jpeg" data-caption="Fly Ash Bricks & Blocks - Industrial Waste Valorization">
-          <img src="/assets/images/manufacturing/stacked-pallets-yard.jpeg" alt="Fly Ash Bricks" loading="lazy" />
-          <span className="product-badge eco">Circular Economy</span>
-        </div>
-        <div className="product-info">
-          <h3>Fly Ash Bricks</h3>
-          <p>Manufactured using high-grade industrial fly ash, eliminating agricultural topsoil excavation while providing superior thermal insulation and uniform density.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Zero topsoil consumption</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>High compressive strength &amp; sharp edges</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/manufacturing/curb-stone-curing.jpeg" data-caption="Fly Ash Blocks - Lightweight Masonry Units">
-          <img src="/assets/images/manufacturing/curb-stone-curing.jpeg" alt="Fly Ash Blocks" loading="lazy" />
-          <span className="product-badge eco">Circular Economy</span>
-        </div>
-        <div className="product-info">
-          <h3>Fly Ash Blocks</h3>
-          <p>Engineered fly ash concrete blocks offering dimensional precision, reduced mortar consumption, and enhanced fire resistance for commercial structures.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Precision dimensions reduce plastering costs</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="product-card">
-        <div className="product-media" data-lightbox data-src="/assets/images/about/paver-pattern-2.jpeg" data-caption="Cool Roof Tiles - Solar Reflective Paving">
-          <img src="/assets/images/about/paver-pattern-2.jpeg" alt="Cool Roof Tiles" loading="lazy" />
-          <span className="product-badge eco">Thermal Efficiency</span>
-        </div>
-        <div className="product-info">
-          <h3>Cool Roof Tiles</h3>
-          <p>High solar-reflective tiles designed for building rooftops to combat urban heat island effects and significantly lower indoor building temperatures.</p>
-          <div className="product-meta-list">
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>High Solar Reflective Index (SRI)</span>
-            </div>
-            <div className="product-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Reduces HVAC cooling energy expenses</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+    )),
+  }));
 
   return (
     <>
@@ -368,12 +152,12 @@ export default function ProductsPage() {
       <section className="section" id="products-catalog">
         <div className="container">
           <div className="section-header">
-            <div className="section-tag">CATALOG / CERTIFIED PRECAST</div>
+            <div className="section-tag">CATALOGUE / CERTIFIED PRECAST</div>
             <h2>Explore By Product Category</h2>
-            <p>Switch between our traditional ISI-certified precast concrete lines and our cutting-edge zero-cement sustainable formulations.</p>
+            <p>Paving and hardscaping solutions for infrastructure, industrial, commercial, residential and landscape developments.</p>
           </div>
 
-          <ProductFilter cementProducts={cementProducts} sustainableProducts={sustainableProducts} />
+          <ProductFilter tabs={tabs} />
         </div>
       </section>
 
@@ -425,6 +209,41 @@ export default function ProductsPage() {
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================================
+          CATALOGUE DETAILS & MANUFACTURING STRENGTHS
+          ====================================================================== */}
+      <section className="section" id="product-information">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-tag">PRODUCT INFORMATION</div>
+            <h2>Specifications &amp; Manufacturing Strengths</h2>
+            <p>Ask our team for sizes, colours, test reports and certifications for any product, wherever available.</p>
+          </div>
+
+          <div className="catalogue-info-grid">
+            {[
+              ['Available for Each Product', CATALOGUE_DETAILS],
+              ['Paver Block Technical Specifications', BLOCK_SPECS],
+              ['Manufacturing Strengths', STRENGTHS],
+            ].map(([title, items]) => (
+              <div className="catalogue-info-card" key={title}>
+                <h3>{title}</h3>
+                <div className="product-meta-list">
+                  {items.map((item) => (
+                    <div className="product-meta-item" key={item}><Check /><span>{item}</span></div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="catalogue-info-actions">
+            <SampleRequestButton className="btn btn-primary" />
+            <Link href="/contact#get-in-touch" className="btn btn-secondary">Request Specifications</Link>
           </div>
         </div>
       </section>

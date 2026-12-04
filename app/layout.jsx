@@ -19,7 +19,7 @@ export const metadata = {
     'Navyug Infragen',
     'precast concrete',
     'paver blocks manufacturer Gujarat',
-    'curb stones India',
+    'kerb stones India',
     'RE blocks',
     'retaining walls',
     'fuel station construction',

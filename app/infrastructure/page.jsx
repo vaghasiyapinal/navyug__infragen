@@ -4,7 +4,7 @@ import SampleRequestButton from '../../components/SampleRequestButton';
 
 export const metadata = {
   title: 'Infrastructure | Plant Locations, Quality Assurance & Production Capability',
-  description: 'Navyug Infragen infrastructure: operations across Morbi, Ahmedabad, Indore, Jodhpur and Bhilwara, an in-house 6-test QA laboratory, and automated Columbia Machine production lines.',
+  description: 'Navyug Infragen infrastructure: operations across Ahmedabad, Morbi, Indore, Jodhpur and Bhilwara, an in-house 6-test QA laboratory, and automated Columbia Machine production lines.',
   alternates: {
     canonical: 'https://navyuginfragen.com/infrastructure',
   },
@@ -13,20 +13,20 @@ export const metadata = {
 const locations = [
   {
     num: '01',
-    city: 'Morbi',
-    img: '/assets/images/manufacturing/factory-complex.jpeg',
+    city: 'Ahmedabad',
+    img: '/assets/images/about/factory-exterior.jpeg',
     badge: 'Head Office',
     state: 'Gujarat',
-    tag: 'Head Office & Main Plant',
-    desc: 'State-of-the-art automated block plants and heavy Columbia Machine production lines.',
+    tag: 'Head Office & Manufacturing Unit',
+    desc: 'High-capacity precast production and central regional distribution facility.',
   },
   {
     num: '02',
-    city: 'Ahmedabad',
-    img: '/assets/images/about/factory-exterior.jpeg',
+    city: 'Morbi',
+    img: '/assets/images/manufacturing/factory-complex.jpeg',
     state: 'Gujarat',
     tag: 'Manufacturing Unit',
-    desc: 'High-capacity precast production and central regional distribution facility.',
+    desc: 'State-of-the-art automated block plants and heavy Columbia Machine production lines.',
   },
   {
     num: '03',
@@ -99,7 +99,7 @@ const labTests = [
 
 const mfgGallery = [
   { img: 'automated-paver-line.jpeg', caption: 'Continuous Automated Paver Molding Line', label: 'Automated Paver Molding Line' },
-  { img: 'curb-stone-curing.jpeg', caption: 'Curb Stone Hydraulic Press & Racking', label: 'Curb Stone Hydraulic Racks' },
+  { img: 'curb-stone-curing.jpeg', caption: 'Kerb Stone Hydraulic Press & Racking', label: 'Kerb Stone Hydraulic Racks' },
   { img: 'dual-color-demolding.jpeg', caption: 'Dual-Color Precision Demolding Process', label: 'Dual-Color Demolding Line' },
   { img: 'stacked-pallets-yard.jpeg', caption: 'Finished Stock Stacking & Curing Yard', label: 'Finished Pallet Curing Yard' },
   { img: 'crane-dispatch-loading.jpeg', caption: 'Heavy Mobile Crane Fleet Loading for Nationwide Dispatch', label: 'Heavy Crane Logistics Dispatch' },

@@ -21,7 +21,7 @@ export default function Footer() {
             />
             <p>
               <strong>Navyug Infragen Private Limited</strong><br />
-              Established in 1964. Manufacturer of high-quality paver blocks, curb stones, and precast concrete infrastructure solutions.
+              Established in 1964. Manufacturer of high-quality paver blocks, kerb stones, and precast concrete infrastructure solutions.
             </p>
             <p style={{ color: 'var(--color-primary-light)', fontSize: '0.85rem', fontWeight: 600, marginTop: '0.75rem' }}>
               INNOVATING CONCRETE. SUSTAINING FUTURES.

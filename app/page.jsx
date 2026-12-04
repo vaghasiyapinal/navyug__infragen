@@ -4,7 +4,7 @@ import ContactForm from '../components/ContactForm';
 
 export const metadata = {
   title: 'Home | Navyug Infragen - Precast Concrete Products & Infrastructure Solutions',
-  description: 'Navyug Infragen is an established Indian manufacturer of high-strength paver blocks, curb stones, RE retaining wall blocks, and turnkey civil infrastructure solutions since 1964.',
+  description: 'Navyug Infragen is an established Indian manufacturer of high-strength paver blocks, kerb stones, RE retaining wall blocks, and turnkey civil infrastructure solutions since 1964.',
   alternates: {
     canonical: 'https://navyuginfragen.com/',
   },
@@ -52,8 +52,8 @@ export default function HomePage() {
       <section className="hero-section" id="hero">
         <div className="hero-bg">
           <img
-            src="/assets/images/retaining-wall/tiered-highway-wall.jpeg"
-            alt="Navyug Infragen Infrastructure Construction"
+            src="/assets/images/manufacturing/nipl-plant-silo.jpg"
+            alt="Navyug Infragen manufacturing plant with NIPL cement silo"
           />
         </div>
         <div className="hero-overlay"></div>
@@ -84,11 +84,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-
-        <a href="#stats" className="hero-scroll" aria-label="Scroll to statistics">
-          <div className="hero-scroll-indicator"></div>
-          <span>Scroll</span>
-        </a>
       </section>
 
       {/* ======================================================================
@@ -141,7 +136,7 @@ export default function HomePage() {
               </div>
 
               <p>
-                Established in 1964, <strong>Navyug Infragen</strong> is a leading &amp; trusted manufacturer of high-quality paver blocks, curb stones, and cement-concrete products with manufacturing units in <strong>Morbi &amp; Ahmedabad</strong>.
+                Established in 1964, <strong>Navyug Infragen</strong> is a leading &amp; trusted manufacturer of high-quality paver blocks, kerb stones, and cement-concrete products with manufacturing units in <strong>Morbi &amp; Ahmedabad</strong>.
               </p>
               <p>
                 Our manufacturing facilities maintain strict quality benchmarks, including <strong>in-house laboratories for 6-point product testing</strong>, <strong>ISI certification (IS 15658)</strong>, and the <strong>first ISO-9001 certification in Saurashtra Kutch</strong>.
@@ -303,7 +298,7 @@ export default function HomePage() {
               <div className="cert-badges-grid">
                 <div className="cert-badge-card">
                   <img
-                    src="/assets/images/certifications/isi-mark.jpeg"
+                    src="/assets/images/certifications/isi-mark.png"
                     alt="ISI Mark IS 15658"
                     data-lightbox
                     data-caption="ISI Mark Certification (IS 15658, CM/L - 7900132116)"

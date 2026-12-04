@@ -127,8 +127,8 @@ export default function ServicesPage() {
                 <span className="step-number">PHASE 01</span>
                 <span className="step-title">COMMENCEMENT</span>
               </div>
-              <div className="step-media" data-lightbox data-src="/assets/images/retaining-wall/commencement-earthwork.jpeg" data-caption="Retaining Wall Erection Commencement - Earthwork & Trenching">
-                <img src="/assets/images/retaining-wall/commencement-earthwork.jpeg" alt="Retaining Wall Commencement" loading="lazy" />
+              <div className="step-media" data-lightbox data-src="/assets/images/retaining-wall/wall-erection-geogrid.jpeg" data-caption="Retaining Wall Erection Commencement - Earthwork & Trenching">
+                <img src="/assets/images/retaining-wall/wall-erection-geogrid.jpeg" alt="Retaining Wall Commencement" loading="lazy" />
               </div>
               <div className="step-info">
                 Heavy earthmoving machinery, leveling, ground compaction, and establishing foundation alignment according to NHAI engineering levels.
@@ -140,8 +140,8 @@ export default function ServicesPage() {
                 <span className="step-number">PHASE 02</span>
                 <span className="step-title">RE BLOCKS WALL ERECTION</span>
               </div>
-              <div className="step-media" data-lightbox data-src="/assets/images/retaining-wall/wall-erection-geogrid.jpeg" data-caption="RE Blocks Wall Erection - Interlocking Blocks & Geogrid Reinforcement">
-                <img src="/assets/images/retaining-wall/wall-erection-geogrid.jpeg" alt="RE Blocks Wall Erection" loading="lazy" />
+              <div className="step-media" data-lightbox data-src="/assets/images/retaining-wall/commencement-earthwork.jpeg" data-caption="RE Blocks Wall Erection - Interlocking Blocks & Geogrid Reinforcement">
+                <img src="/assets/images/retaining-wall/commencement-earthwork.jpeg" alt="RE Blocks Wall Erection" loading="lazy" />
               </div>
               <div className="step-info">
                 Precision vertical stacking of interlocking RE facing blocks, systematic geogrid tie-back layering, and vibratory soil roller compaction.
@@ -217,7 +217,7 @@ export default function ServicesPage() {
               <div className="section-tag">03 / HIGHWAY</div>
               <h2>Road Project Work &amp; Highway Widening</h2>
               <p className="text-lead">
-                Large-scale national and state highway civil works including 2-lane to 6-lane road widening, side paving, and median curbstones.
+                Large-scale national and state highway civil works including 2-lane to 6-lane road widening, side paving, and median kerbstones.
               </p>
               <div className="product-meta-list">
                 <div className="product-meta-item"><Check /><span>1,18,500 sq.m Patna Ring Road completed</span></div>
@@ -238,8 +238,8 @@ export default function ServicesPage() {
           <div className="mfg-gallery-grid">
             {[
               ['/assets/images/retaining-wall/long-retaining-wall.jpeg', 'Highway Side Retaining Works'],
-              ['/assets/images/retaining-wall/re-blocks-conveyor.jpeg', 'On-Site Material Handling'],
-              ['/assets/images/manufacturing/curb-stone-curing.jpeg', 'Median Curb Stones'],
+              ['/assets/images/manufacturing/material-handling-crane-truck.jpg', 'On-Site Material Handling'],
+              ['/assets/images/manufacturing/median-kerb-stones.jpg', 'Median Kerb Stones'],
               ['/assets/images/manufacturing/crane-dispatch-loading.jpeg', 'Bulk Dispatch to Site'],
             ].map(([src, label]) => (
               <div className="mfg-item" key={src} data-lightbox data-src={src} data-caption={label}>
@@ -259,7 +259,7 @@ export default function ServicesPage() {
           <div className="section-header">
             <div className="section-tag">04 / FUEL STATION END-TO-END</div>
             <h2>Turnkey Fuel Station (Petrol Pump) Construction</h2>
-            <p>Complete civil engineering, grading, subgrade compaction, forecourt paving, curb boundaries, and canopy integration — approved by Reliance, BPCL, HPCL, IOCL &amp; Nayara, with 30+ stations delivered turnkey.</p>
+            <p>Complete civil engineering, grading, subgrade compaction, forecourt paving, kerb boundaries, and canopy integration — approved by Reliance, BPCL, HPCL, IOCL &amp; Nayara, with 30+ stations delivered turnkey.</p>
           </div>
 
           <div className="fuel-stations-grid">
@@ -298,7 +298,7 @@ export default function ServicesPage() {
                 <img src="/assets/images/fuel-stations/completed-fuel-station.jpeg" alt="Completed Operational Fuel Station" loading="lazy" />
               </div>
 
-              <div className="stage-media-card" data-lightbox data-src="/assets/images/fuel-stations/driveway-laying-day.jpeg" data-caption="High-Speed Fuel Forecourt Laying & Boundary Curb Integration">
+              <div className="stage-media-card" data-lightbox data-src="/assets/images/fuel-stations/driveway-laying-day.jpeg" data-caption="High-Speed Fuel Forecourt Laying & Boundary Kerb Integration">
                 <img src="/assets/images/fuel-stations/driveway-laying-day.jpeg" alt="Driveway Laying Completion" loading="lazy" />
               </div>
             </div>
