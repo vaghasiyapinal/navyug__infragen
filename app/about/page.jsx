@@ -211,7 +211,7 @@ export default function AboutPage() {
                 We are proudly the <strong>first ISO-9001 as well as ISI certified</strong> pre-cast concrete manufacturer in the Saurashtra and Kutch region.
               </p>
               <p style={{ marginBottom: '1.5rem' }}>
-                We have also been proud recipients of the prestigious <strong>Udyog Bharati Award</strong>, acknowledging our contributions to industrial development and rural employment.
+                We have also been proud recipients of the prestigious <strong>Udyog Bharati Award</strong>, acknowledging our contributions to industrial development and rural employment, and are officially registered as an <strong>MSME Manufacturing Enterprise</strong> under the Ministry of Micro, Small and Medium Enterprises, Government of India (<strong>Udyam No: UDYAM-GJ-01-0532849</strong>, FY 2026&ndash;27).
               </p>
               <p style={{ marginBottom: '2rem' }}>
                 Our products are trusted across premier civil contracts, highways, ports, and public infrastructure in India as well as select international projects. With one of the <strong>largest production capacities in West Gujarat</strong>, we stand at the forefront of the national <strong>Make in India</strong> mission.
@@ -275,7 +275,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div>
+            <div className="cert-previews-stack">
               <div
                 className="startup-cert-preview"
                 data-lightbox
@@ -291,6 +291,52 @@ export default function AboutPage() {
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                   </svg>
                   Click to View Official Startup India Certificate
+                </div>
+              </div>
+
+              <div className="startup-cert-preview">
+                <div
+                  data-lightbox
+                  data-src="/assets/images/certifications/udyam-certificate-page-1.jpeg"
+                  data-caption="Udyam Registration Certificate 2026-27 (UDYAM-GJ-01-0532849) — Ministry of MSME, Govt. of India"
+                >
+                  <img
+                    src="/assets/images/certifications/udyam-certificate-page-1.jpeg"
+                    alt="MSME Udyam Registration Certificate 2026-27 - Navyug Infragen Private Limited (UDYAM-GJ-01-0532849)"
+                  />
+                  <div className="cert-view-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }}>
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    Click to View Official Udyam Registration Certificate (26&ndash;27)
+                  </div>
+                </div>
+                <div className="cert-preview-actions">
+                  <a
+                    href="#udyam-page-2"
+                    className="cert-action-link"
+                    data-lightbox
+                    data-src="/assets/images/certifications/udyam-certificate-page-2.jpeg"
+                    data-caption="Udyam Registration Certificate (UDYAM-GJ-01-0532849) — Page 2: NIC Codes & Verification QR"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                    </svg>
+                    View Page 2 (NIC Codes &amp; QR)
+                  </a>
+                  <a
+                    href="/assets/documents/udyam-registration-certificate.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-action-link"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Open Certificate PDF
+                  </a>
                 </div>
               </div>
             </div>

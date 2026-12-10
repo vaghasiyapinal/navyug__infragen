@@ -702,6 +702,44 @@
   letter-spacing: 0.08em;
 }
 
+.cert-previews-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cert-previews-stack .startup-cert-preview img {
+  height: auto;
+  max-height: 300px;
+}
+
+.cert-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.cert-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color var(--transition-fast);
+}
+
+.cert-action-link:hover {
+  color: var(--color-primary);
+}
+
 /* --------------------------------------------------------------------------
    8. ACHIEVEMENTS
    -------------------------------------------------------------------------- */

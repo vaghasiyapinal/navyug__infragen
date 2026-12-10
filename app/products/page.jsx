@@ -5,7 +5,7 @@ import { CATALOGUE, CATALOGUE_DETAILS, BLOCK_SPECS, STRENGTHS } from '../../lib/
 
 export const metadata = {
   title: 'Precast Concrete Products & Paver Blocks | ISI Certified (IS 15658)',
-  description: 'Explore Navyug Infragen\'s certified precast concrete products: heavy-duty paver blocks (M-30 to M-55), kerb stones, RE retaining wall blocks, tactile checkered tiles, and zero-cement uncarbon pavers.',
+  description: 'Explore Navyug Infragen\'s product portfolio: Paving Solutions (heavy-duty, medium-duty, light-duty & eco-friendly pavers), Edging Solutions (kerb stones, drain covers, water channels), Cement, Terrazzo & Mosaic Tiles, plus turnkey end-to-end fuel station erection.',
   alternates: {
     canonical: 'https://navyuginfragen.com/products',
   },
@@ -133,15 +133,15 @@ export default function ProductsPage() {
             <span className="breadcrumb-separator">/</span>
             <span className="breadcrumb-current">Products &amp; Solutions</span>
           </nav>
-          <h1 className="page-hero-title">High-Strength Precast &amp; Sustainable Paving Solutions</h1>
+          <h1 className="page-hero-title">Paving, Edging, Tiles &amp; Turnkey Fuel Station Solutions</h1>
           <p className="page-hero-desc">
-            Precision-molded precast concrete products manufactured with computerized hydraulic automation, lab-tested compressive strength up to M-55, and revolutionary cement-free green formulations.
+            Precision-molded Paving Solutions, Edging Solutions, and Cement, Terrazzo &amp; Mosaic Tiles manufactured with steel-mould accuracy and tested up to M-55 grade, alongside end-to-end contract-based fuel station erection.
           </p>
           <div className="page-hero-badges">
             <span className="page-hero-pill highlight">ISI Certified (IS 15658)</span>
             <span className="page-hero-pill">M-30 to M-55 Heavy Duty</span>
             <span className="page-hero-pill">60mm, 80mm, 100mm, 120mm</span>
-            <span className="page-hero-pill">Zero Cement Uncarbon Pavers</span>
+            <span className="page-hero-pill">Turnkey Fuel Station Erection</span>
           </div>
         </div>
       </section>
@@ -162,9 +162,45 @@ export default function ProductsPage() {
       </section>
 
       {/* ======================================================================
+          TURNKEY CONTRACT-BASED FUEL STATION ERECTION
+          ====================================================================== */}
+      <section className="section bg-warm" id="turnkey-fuel-station">
+        <div className="container">
+          <div className="manufacturing-lead-grid">
+            <div>
+              <div className="section-tag">CONTRACT-BASED SOLUTIONS / TURNKEY EPC</div>
+              <h2>End-to-End Fuel Station Erection</h2>
+              <p className="text-lead" style={{ marginBottom: '1.25rem' }}>
+                Alongside our core manufacturing portfolio, Navyug Infragen executes turnkey, contract-based petrol pump and fuel station construction from site grading to operational handover.
+              </p>
+              <div className="product-meta-list" style={{ marginBottom: '1.75rem' }}>
+                <div className="product-meta-item"><Check /><span>Complete civil works, subgrade compaction &amp; forecourt M-50/M-55 paving</span></div>
+                <div className="product-meta-item"><Check /><span>Canopy foundations, pump islands, boundary kerbs &amp; stormwater drainage</span></div>
+                <div className="product-meta-item"><Check /><span>Approved by Reliance, Jio-bp, IndianOil, BPCL, HPCL &amp; Nayara Energy</span></div>
+                <div className="product-meta-item"><Check /><span>30+ fuel stations delivered end-to-end across India</span></div>
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <Link href="/services#fuel-stations" className="btn btn-primary">View Fuel Station Execution</Link>
+                <Link href="/contact#get-in-touch" className="btn btn-secondary">Request Turnkey Quote</Link>
+              </div>
+            </div>
+            <div>
+              <img
+                src="/assets/images/fuel-stations/completed-fuel-station.jpeg"
+                alt="Turnkey End-to-End Fuel Station Erection by Navyug Infragen"
+                style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}
+                data-lightbox
+                data-caption="End-to-End Fuel Station Erection — Completed Operational Retail Forecourt"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================================
           TECHNICAL SPECIFICATIONS & QUALITY COMPLIANCE
           ====================================================================== */}
-      <section className="section bg-warm" id="specifications">
+      <section className="section" id="specifications">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">ENGINEERING STANDARDS / IS 15658</div>
@@ -216,7 +252,7 @@ export default function ProductsPage() {
       {/* ======================================================================
           CATALOGUE DETAILS & MANUFACTURING STRENGTHS
           ====================================================================== */}
-      <section className="section" id="product-information">
+      <section className="section bg-warm" id="product-information">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">PRODUCT INFORMATION</div>
