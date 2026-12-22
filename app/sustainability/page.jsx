@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { COMPANY } from '../../lib/company';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: `Sustainability & ${COMPANY.uncarbonProductName} | Green Infrastructure`,
-  description: `Pioneering green precast concrete: Startup India recognized ${COMPANY.uncarbonProductName}, Matheran eco-sensitive red clay pavers, industrial fly ash recycling, and stormwater permeable grass pavers.`,
+export const metadata = withSocial({
+  title: 'Sustainability & Zero Cement Made Pavers',
+  description: 'Green precast concrete from Navyug Infragen: Startup India recognized Uncarbon Pavers (Zero Cement Made), Matheran red clay pavers and fly ash recycling.',
   alternates: {
     canonical: 'https://navyuginfragen.com/sustainability',
   },
-};
+}, '/sustainability', '/assets/images/manufacturing/nipl-plant-silo.jpg');
 
 export default function SustainabilityPage() {
   const jsonLd = {
@@ -111,7 +112,7 @@ export default function SustainabilityPage() {
               </div>
 
               <div className="sustainability-media">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/projects/matheran-red-clay-terrace.jpeg"
                   alt={`${COMPANY.uncarbonProductName} (Red Clay) in Matheran`}
                   data-lightbox
@@ -156,7 +157,7 @@ export default function SustainabilityPage() {
 
             <div className="about-visual-col">
               <figure>
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/projects/matheran-red-clay-pathway.jpeg"
                   alt="Matheran Eco-Friendly Red Clay Pathways"
                   className="about-img-main"
@@ -165,13 +166,13 @@ export default function SustainabilityPage() {
                 />
               </figure>
               <div className="about-img-subgrid">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/projects/matheran-red-clay-overlook.jpeg"
                   alt="Scenic Trail Overlook"
                   data-lightbox
                   data-caption="Scenic Mountain Overlook Paving in Matheran"
                 />
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/products/grass-pavers-hero.jpeg"
                   alt="Permeable Grass Pavers"
                   data-lightbox
@@ -212,7 +213,7 @@ export default function SustainabilityPage() {
 
             <div>
               <div className="startup-cert-preview" data-lightbox data-src="/assets/images/certifications/startup-india.jpeg" data-caption="Certificate of Recognition - Startup India (Ministry of Commerce and Industry)">
-                <img src="/assets/images/certifications/startup-india.jpeg" alt={`Startup India Certificate of Recognition for ${COMPANY.uncarbonProductName}`} />
+                <img loading="lazy" decoding="async" src="/assets/images/certifications/startup-india.jpeg" alt={`Startup India Certificate of Recognition for ${COMPANY.uncarbonProductName}`} />
                 <div className="cert-view-hint">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }}>
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>

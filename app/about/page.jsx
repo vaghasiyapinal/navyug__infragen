@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import StatsCounter from '../../components/StatsCounter';
 import { COMPANY } from '../../lib/company';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: `About Us | ${COMPANY.heritageStatement}`,
-  description: `${COMPANY.heritageStatement}. Navyug Infragen is a premier Indian manufacturer of precast concrete products, paver blocks, and kerb stones with units in Morbi and Ahmedabad.`,
+export const metadata = withSocial({
+  title: 'About Us | Precast Concrete Experts Since 1964',
+  description: 'Navyug Infragen, established 1964: over six decades of precast concrete manufacturing in Ahmedabad and Morbi, with ISI certified paver blocks and kerb stones.',
   alternates: {
     canonical: 'https://navyuginfragen.com/about',
   },
-};
+}, '/about', '/assets/images/manufacturing/ahmedabad-plant.jpg');
 
 export default function AboutPage() {
   const jsonLd = {
@@ -107,7 +108,7 @@ export default function AboutPage() {
 
             <div className="about-visual-col">
               <figure>
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/factory-exterior.jpeg"
                   alt="Navyug Infragen Manufacturing Unit & Dispatch Yard"
                   className="about-img-main"
@@ -116,13 +117,13 @@ export default function AboutPage() {
                 />
               </figure>
               <div className="about-img-subgrid">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/paver-pattern-1.jpeg"
                   alt="Precision Manufactured Pavers"
                   data-lightbox
                   data-caption="Engineered Paver Patterns & Surface Integrity"
                 />
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/paver-pattern-2.jpeg"
                   alt="Heavy-duty Interlocking Paver Blocks"
                   data-lightbox
@@ -220,7 +221,7 @@ export default function AboutPage() {
 
               <div className="cert-badges-grid">
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/isi-mark.png"
                     alt="ISI Mark IS 15658"
                     data-lightbox
@@ -234,7 +235,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/iso-9000.png"
                     alt="ISO 9000 Quality Management"
                     data-lightbox
@@ -248,7 +249,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/laghu-udyog-bharati.png"
                     alt="Laghu Udyog Bharati"
                     data-lightbox
@@ -262,7 +263,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/branding/navyug-logo-mark.png"
                     alt="Make in India Vision"
                     style={{ maxHeight: '50px', marginTop: '1rem' }}
@@ -283,7 +284,7 @@ export default function AboutPage() {
                 data-src="/assets/images/certifications/startup-india.jpeg"
                 data-caption="Certificate of Recognition - Startup India (Ministry of Commerce and Industry)"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/certifications/startup-india.jpeg"
                   alt={`Startup India Certificate of Recognition for ${COMPANY.uncarbonProductName}`}
                 />
@@ -301,7 +302,7 @@ export default function AboutPage() {
                   data-src="/assets/images/certifications/udyam-certificate-page-1.jpeg"
                   data-caption="Udyam Registration Certificate 2026-27 (UDYAM-GJ-01-0532849) — Ministry of MSME, Govt. of India"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/udyam-certificate-page-1.jpeg"
                     alt="MSME Udyam Registration Certificate 2026-27 - Navyug Infragen Private Limited (UDYAM-GJ-01-0532849)"
                   />

@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import ContactForm from '../../components/ContactForm';
 import { COMPANY } from '../../lib/company';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Contact Us & Tender Inquiries | Morbi & Ahmedabad Facilities',
-  description: 'Connect with Navyug Infragen for precast concrete procurement, RE retaining walls, fuel station turnkey construction, and commercial quotes across India. Delivered directly to navyug.infragen@gmail.com.',
+export const metadata = withSocial({
+  title: 'Contact Us & Tender Inquiries',
+  description: 'Contact Navyug Infragen for paver blocks, kerb stones, RE walls and fuel station projects. Call us or send an inquiry for a quick quote.',
   alternates: {
     canonical: 'https://navyuginfragen.com/contact',
   },
-};
+}, '/contact', '/assets/images/manufacturing/morbi-plant.jpg');
 
 const PhoneIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -200,7 +201,7 @@ export default function ContactPage() {
           ====================================================================== */}
       <section className="closing-statement-section" id="brand-statement">
         <div className="container-narrow">
-          <img src="/assets/images/branding/navyug-logo-closing.png" alt="Navyug Infragen Emblem" className="closing-logo" />
+          <img loading="lazy" decoding="async" src="/assets/images/branding/navyug-logo-closing.png" alt="Navyug Infragen Emblem" className="closing-logo" />
           <blockquote className="closing-quote">
             &ldquo;We turn creative ideas into reality, bringing innovation, precision, and commitment to every project we take on.
             {' '}{COMPANY.heritageStatement}. We create concrete products that are market-ready and future-responsible, ensuring every solution we deliver supports a sustainable tomorrow.&rdquo;

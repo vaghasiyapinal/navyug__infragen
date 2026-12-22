@@ -1,78 +1,21 @@
 import Link from 'next/link';
 import ProductFilter from '../../components/ProductFilter';
 import SampleRequestButton from '../../components/SampleRequestButton';
-import { CATALOGUE, CATALOGUE_DETAILS, BLOCK_SPECS, STRENGTHS } from '../../lib/products';
+import ProductCard from '../../components/ProductCard';
+import { CATALOGUE, CATALOGUE_DETAILS, BLOCK_SPECS, STRENGTHS, slugify } from '../../lib/products';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Precast Concrete Products & Paver Blocks | ISI Certified (IS 15658)',
-  description: 'Explore Navyug Infragen\'s product portfolio: Paving Solutions (heavy-duty, medium-duty, light-duty & eco-friendly pavers), Edging Solutions (kerb stones, drain covers, water channels), Cement, Terrazzo & Mosaic Tiles, plus turnkey end-to-end fuel station erection.',
+export const metadata = withSocial({
+  title: 'Paver Blocks, Kerb Stones & Precast Products',
+  description: 'ISI certified (IS 15658) paver blocks, kerb stones, drain covers, tactile tiles, cement and terrazzo tiles, and eco-friendly pavers from Navyug Infragen.',
   alternates: {
     canonical: 'https://navyuginfragen.com/products',
   },
-};
+}, '/products', '/assets/images/manufacturing/automated-paver-line.jpeg');
 
 const Check = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
 );
-
-function ProductCard({ product }) {
-  const { name, badge, eco, img, imgNote, gallery, spec, description, applications, features } = product;
-  // Cut-out product shots are shown whole; site photos fill the frame.
-  const isShot = img?.includes('/products/catalogue/');
-  return (
-    <div className="product-card">
-      {img ? (
-        <div className={isShot ? 'product-media product-media--shot' : 'product-media'} data-lightbox data-src={img} data-caption={imgNote ? `${name} (${imgNote})` : name}>
-          <img src={img} alt={imgNote ? `${name} (${imgNote})` : name} loading="lazy" />
-          {imgNote && <span className="product-img-note">{imgNote}</span>}
-          <span className={eco ? 'product-badge eco' : 'product-badge'}>{badge}</span>
-        </div>
-      ) : (
-        <div className="product-media product-media--empty">
-          <span>Photo coming soon</span>
-          <span className="product-badge">{badge}</span>
-        </div>
-      )}
-      {gallery && (
-        <div className="product-thumbs">
-          {gallery.map(({ src, label }) => (
-            <button
-              type="button"
-              className="product-thumb"
-              key={src}
-              title={label}
-              data-lightbox
-              data-src={src}
-              data-caption={`${name} – ${label}`}
-            >
-              <img src={src} alt={`${name} – ${label}`} loading="lazy" />
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="product-info">
-        <h4 className="product-name">{name}</h4>
-        {spec && <div className="product-spec">{spec}</div>}
-        {description && <p>{description}</p>}
-        {applications && (
-          <>
-            <div className="product-subhead">Applications</div>
-            <ul className="product-apps">
-              {applications.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </>
-        )}
-        {features && (
-          <div className="product-meta-list">
-            {features.map((item) => (
-              <div className="product-meta-item" key={item}><Check /><span>{item}</span></div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
 export default function ProductsPage() {
   const jsonLd = {
@@ -105,7 +48,7 @@ export default function ProductsPage() {
           {group.note && <p>{group.note}</p>}
         </div>
         <div className="products-grid">
-          {group.products.map((product) => <ProductCard product={product} key={product.name} />)}
+          {group.products.map((product) => <ProductCard product={product} href={`/products/${slugify(product.name)}`} key={product.name} />)}
         </div>
       </div>
     )),
@@ -185,7 +128,7 @@ export default function ProductsPage() {
               </div>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/images/fuel-stations/completed-fuel-station.jpeg"
                 alt="Turnkey End-to-End Fuel Station Erection by Navyug Infragen"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}

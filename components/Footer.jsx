@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top-grid">
           <div className="footer-brand">
-            <img 
+            <img loading="lazy" decoding="async" 
               src="/assets/images/branding/navyug-logo-full.jpeg" 
               alt="Navyug Infragen" 
               style={{ height: '48px', width: 'auto', backgroundColor: '#FFFFFF', padding: '4px 8px', borderRadius: '4px' }} 

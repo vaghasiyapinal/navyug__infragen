@@ -1,6 +1,9 @@
+import { allProducts } from '../lib/products';
+
 export default function sitemap() {
   const baseUrl = 'https://navyuginfragen.com';
-  const currentDate = new Date();
+  // Update this date when page content changes (a changing date on every request makes Google ignore lastmod).
+  const currentDate = new Date('2026-12-22');
 
   const routes = [
     { url: `${baseUrl}/`, priority: 1.0, changeFrequency: 'weekly' },
@@ -13,7 +16,9 @@ export default function sitemap() {
     { url: `${baseUrl}/contact`, priority: 0.8, changeFrequency: 'monthly' },
   ];
 
-  return routes.map((route) => ({
+  const productRoutes = allProducts().map((p) => ({ url: `${baseUrl}/products/${p.slug}`, priority: 0.8, changeFrequency: 'monthly' }));
+
+  return [...routes, ...productRoutes].map((route) => ({
     url: route.url,
     lastModified: currentDate,
     changeFrequency: route.changeFrequency,

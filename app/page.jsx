@@ -1,41 +1,30 @@
 import Link from 'next/link';
 import StatsCounter from '../components/StatsCounter';
 import ContactForm from '../components/ContactForm';
+import FAQ from '../components/FAQ';
+import { FAQS } from '../lib/faq';
 import { COMPANY } from '../lib/company';
+import { withSocial } from '../lib/seo';
 
-export const metadata = {
-  title: 'Home | Navyug Infragen - Precast Concrete Products & Infrastructure Solutions',
-  description: `${COMPANY.heritageStatement}. Navyug Infragen is an established Indian manufacturer of high-strength paver blocks, kerb stones, RE retaining wall blocks, and turnkey civil infrastructure solutions.`,
+export const metadata = withSocial({
+  title: { absolute: 'Navyug Infragen | Precast Concrete & Paver Blocks Manufacturer' },
+  description: 'Navyug Infragen: ISI certified paver blocks, kerb stones and RE retaining wall blocks from Ahmedabad and Morbi. Est. 1964, supplying India.',
   alternates: {
     canonical: 'https://navyuginfragen.com/',
   },
-};
+}, '/', '/assets/images/manufacturing/nipl-plant-silo.jpg');
 
 export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebSite',
-        '@id': 'https://navyuginfragen.com/#website',
-        url: 'https://navyuginfragen.com/',
-        name: 'Navyug Infragen Private Limited',
-        description: `Precast Concrete Products & Infrastructure Solutions. ${COMPANY.heritageStatement}.`,
-        publisher: { '@id': 'https://navyuginfragen.com/#organization' },
-      },
-      {
-        '@type': 'Organization',
-        '@id': 'https://navyuginfragen.com/#organization',
-        name: 'Navyug Infragen Private Limited',
-        url: 'https://navyuginfragen.com/',
-        logo: 'https://navyuginfragen.com/assets/images/branding/navyug-logo-full.jpeg',
-        foundingDate: String(COMPANY.foundedYear),
-        award: [
-          'First ISO 9001 in Saurashtra Kutch',
-          'ISI Certified (IS 15658, CM/L - 7900132116)',
-          'Udyog Bharati Award Winner',
-          `Startup India Recognized Innovation (${COMPANY.uncarbonProductName})`,
-        ],
+        '@type': 'FAQPage',
+        mainEntity: FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
       },
     ],
   };
@@ -55,6 +44,7 @@ export default function HomePage() {
           <img
             src="/assets/images/manufacturing/nipl-plant-silo.jpg"
             alt="Navyug Infragen manufacturing plant with NIPL cement silo"
+            fetchPriority="high"
           />
         </div>
         <div className="hero-overlay"></div>
@@ -160,7 +150,7 @@ export default function HomePage() {
 
             <div className="about-visual-col">
               <figure>
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/factory-exterior.jpeg"
                   alt="Navyug Infragen Manufacturing Unit & Dispatch Yard"
                   className="about-img-main"
@@ -169,13 +159,13 @@ export default function HomePage() {
                 />
               </figure>
               <div className="about-img-subgrid">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/paver-pattern-1.jpeg"
                   alt="Precision Manufactured Pavers"
                   data-lightbox
                   data-caption="Engineered Paver Patterns & Surface Integrity"
                 />
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/about/paver-pattern-2.jpeg"
                   alt="Heavy-duty Interlocking Paver Blocks"
                   data-lightbox
@@ -268,7 +258,7 @@ export default function HomePage() {
               </div>
 
               <div className="sustainability-media">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/projects/matheran-red-clay-terrace.jpeg"
                   alt={`${COMPANY.uncarbonProductName} (Red Clay) in Matheran`}
                   data-lightbox
@@ -298,7 +288,7 @@ export default function HomePage() {
 
               <div className="cert-badges-grid">
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/isi-mark.png"
                     alt="ISI Mark IS 15658"
                     data-lightbox
@@ -312,7 +302,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/iso-9000.png"
                     alt="ISO 9000 Quality Management"
                     data-lightbox
@@ -326,7 +316,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/certifications/laghu-udyog-bharati.png"
                     alt="Laghu Udyog Bharati"
                     data-lightbox
@@ -340,7 +330,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="cert-badge-card">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/assets/images/branding/navyug-logo-mark.png"
                     alt="Make in India Vision"
                     style={{ maxHeight: '50px', marginTop: '1rem' }}
@@ -361,7 +351,7 @@ export default function HomePage() {
                 data-src="/assets/images/certifications/startup-india.jpeg"
                 data-caption="Certificate of Recognition - Startup India (Ministry of Commerce and Industry)"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="/assets/images/certifications/startup-india.jpeg"
                   alt="Startup India Certificate of Recognition"
                 />
@@ -465,64 +455,66 @@ export default function HomePage() {
 
           <div className="client-logos-grid">
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/bharat-petroleum.png" alt="Bharat Petroleum" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/bharat-petroleum.png" alt="Bharat Petroleum" />
               <span className="client-name-caption">Bharat Petroleum</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/indianoil.jpeg" alt="IndianOil" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/indianoil.jpeg" alt="IndianOil" />
               <span className="client-name-caption">IndianOil</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/hp.png" alt="HP Petroleum" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/hp.png" alt="HP Petroleum" />
               <span className="client-name-caption">HP Petroleum</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/jio-bp.png" alt="Jio-bp" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/jio-bp.png" alt="Jio-bp" />
               <span className="client-name-caption">Jio-bp</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/nayara-energy.jpeg" alt="Nayara Energy" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/nayara-energy.jpeg" alt="Nayara Energy" />
               <span className="client-name-caption">Nayara Energy</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/essar-oil-gas.jpeg" alt="Essar Oil & Gas" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/essar-oil-gas.jpeg" alt="Essar Oil & Gas" />
               <span className="client-name-caption">Essar Oil &amp; Gas</span>
             </div>
 
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/adani-gas.png" alt="Adani Gas" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/adani-gas.png" alt="Adani Gas" />
               <span className="client-name-caption">Adani Gas</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/adani-ports-logistics.png" alt="Adani Ports and Logistics" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/adani-ports-logistics.png" alt="Adani Ports and Logistics" />
               <span className="client-name-caption">Adani Ports &amp; Logistics</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/larsen-toubro.png" alt="Larsen & Toubro" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/larsen-toubro.png" alt="Larsen & Toubro" />
               <span className="client-name-caption">Larsen &amp; Toubro</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/indian-air-force.jpeg" alt="Indian Air Force" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/indian-air-force.jpeg" alt="Indian Air Force" />
               <span className="client-name-caption">Indian Air Force</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/nhai-irb.png" alt="NHAI / IRB" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/nhai-irb.png" alt="NHAI / IRB" />
               <span className="client-name-caption">NHAI / IRB</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/ashoka-buildcon.png" alt="Ashoka Buildcon Ltd." />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/ashoka-buildcon.png" alt="Ashoka Buildcon Ltd." />
               <span className="client-name-caption">Ashoka Buildcon</span>
             </div>
           </div>
         </div>
       </section>
 
+      <FAQ />
+
       {/* ======================================================================
           9. CLOSING BRAND STATEMENT
           ====================================================================== */}
       <section className="closing-statement-section" id="brand-statement">
         <div className="container-narrow">
-          <img src="/assets/images/branding/navyug-logo-closing.png" alt="Navyug Infragen Emblem" className="closing-logo" />
+          <img loading="lazy" decoding="async" src="/assets/images/branding/navyug-logo-closing.png" alt="Navyug Infragen Emblem" className="closing-logo" />
           <blockquote className="closing-quote">
             &ldquo;We turn creative ideas into reality, bringing innovation, precision, and commitment to every project we take on.
             {' '}{COMPANY.heritageStatement}. We create concrete products that are market-ready and future-responsible, ensuring every solution we deliver supports a sustainable tomorrow.&rdquo;

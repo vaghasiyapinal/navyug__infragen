@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import LocationsShowcase from '../../components/LocationsShowcase';
 import SampleRequestButton from '../../components/SampleRequestButton';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Infrastructure | Plant Locations, Quality Assurance & Production Capability',
-  description: 'Navyug Infragen infrastructure: operations across Ahmedabad, Morbi, Indore, Jodhpur and Bhilwara, an in-house 6-test QA laboratory, and automated Columbia Machine production lines.',
+export const metadata = withSocial({
+  title: 'Plants, QA Laboratory & Production Capacity',
+  description: 'Navyug Infragen plants in Ahmedabad, Morbi, Indore, Jodhpur and Bhilwara, with a 6-test quality lab and automated Columbia Machine lines.',
   alternates: {
     canonical: 'https://navyuginfragen.com/infrastructure',
   },
-};
+}, '/infrastructure', '/assets/images/manufacturing/morbi-plant.jpg');
 
 const locations = [
   {
@@ -233,7 +234,7 @@ export default function InfrastructurePage() {
               </p>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/images/manufacturing/automated-manufacturing-line.jpg"
                 alt="Automated block manufacturing line at Navyug Infragen"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}

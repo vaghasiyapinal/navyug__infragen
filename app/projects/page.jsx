@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import ProjectFilter from '../../components/ProjectFilter';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Notable Infrastructure Projects & Clientele | Pan-India Portfolio',
-  description: 'Discover Navyug Infragen\'s landmark civil projects across India: NHAI Patna Ring Road, Dholera Smart City for L&T, CONCOR Vadodara, Mundra Adani Port, Jalore Bridges, and 400+ petroleum outlets.',
+export const metadata = withSocial({
+  title: 'Projects & Clientele Across India',
+  description: 'Landmark projects by Navyug Infragen: NHAI Patna Ring Road, Dholera Smart City for L&T, Mundra Adani Port, railway stations, 400+ fuel stations.',
   alternates: {
     canonical: 'https://navyuginfragen.com/projects',
   },
-};
+}, '/projects', '/assets/images/gallery/dholera-smart-city-promenade.jpg');
 
 export default function ProjectsPage() {
   const jsonLd = {
@@ -195,77 +196,77 @@ export default function ProjectsPage() {
 
           <div className="client-logos-grid">
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/bharat-petroleum.png" alt="Bharat Petroleum" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/bharat-petroleum.png" alt="Bharat Petroleum" />
               <span className="client-name-caption">Bharat Petroleum</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/indianoil.jpeg" alt="IndianOil" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/indianoil.jpeg" alt="IndianOil" />
               <span className="client-name-caption">IndianOil</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/hp.png" alt="HP Petroleum" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/hp.png" alt="HP Petroleum" />
               <span className="client-name-caption">HP Petroleum</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/jio-bp.png" alt="Jio-bp" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/jio-bp.png" alt="Jio-bp" />
               <span className="client-name-caption">Jio-bp</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/nayara-energy.jpeg" alt="Nayara Energy" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/nayara-energy.jpeg" alt="Nayara Energy" />
               <span className="client-name-caption">Nayara Energy</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/essar-oil-gas.jpeg" alt="Essar Oil & Gas" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/essar-oil-gas.jpeg" alt="Essar Oil & Gas" />
               <span className="client-name-caption">Essar Oil &amp; Gas</span>
             </div>
 
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/adani-gas.png" alt="Adani Gas" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/adani-gas.png" alt="Adani Gas" />
               <span className="client-name-caption">Adani Gas</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/adani-ports-logistics.png" alt="Adani Ports and Logistics" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/adani-ports-logistics.png" alt="Adani Ports and Logistics" />
               <span className="client-name-caption">Adani Ports &amp; Logistics</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/larsen-toubro.png" alt="Larsen & Toubro" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/larsen-toubro.png" alt="Larsen & Toubro" />
               <span className="client-name-caption">Larsen &amp; Toubro</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/indian-air-force.jpeg" alt="Indian Air Force" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/indian-air-force.jpeg" alt="Indian Air Force" />
               <span className="client-name-caption">Indian Air Force</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/nhai-irb.png" alt="NHAI / IRB" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/nhai-irb.png" alt="NHAI / IRB" />
               <span className="client-name-caption">NHAI / IRB</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/ashoka-buildcon.png" alt="Ashoka Buildcon Ltd." />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/ashoka-buildcon.png" alt="Ashoka Buildcon Ltd." />
               <span className="client-name-caption">Ashoka Buildcon</span>
             </div>
 
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/strata.png" alt="Strata Geosystems" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/strata.png" alt="Strata Geosystems" />
               <span className="client-name-caption">Strata</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/dra-infracon.jpeg" alt="DRA Infracon Pvt. Ltd." />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/dra-infracon.jpeg" alt="DRA Infracon Pvt. Ltd." />
               <span className="client-name-caption">DRA Infracon</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/jindal-steel-power.png" alt="Jindal Steel & Power" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/jindal-steel-power.png" alt="Jindal Steel & Power" />
               <span className="client-name-caption">Jindal Steel &amp; Power</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/g-ride-railways.png" alt="G-RIDE (Govt. of Gujarat & Ministry of Railways)" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/g-ride-railways.png" alt="G-RIDE (Govt. of Gujarat & Ministry of Railways)" />
               <span className="client-name-caption">G-RIDE (Railways)</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/jm-baxi-ports.png" alt="JM BAXI The Port Specialist" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/jm-baxi-ports.png" alt="JM BAXI The Port Specialist" />
               <span className="client-name-caption">JM BAXI Ports</span>
             </div>
             <div className="client-logo-card">
-              <img src="/assets/images/clientele/radisson-hotel-kandla.jpeg" alt="Radisson Hotel Kandla" />
+              <img loading="lazy" decoding="async" src="/assets/images/clientele/radisson-hotel-kandla.jpeg" alt="Radisson Hotel Kandla" />
               <span className="client-name-caption">Radisson Hotel Kandla</span>
             </div>
           </div>

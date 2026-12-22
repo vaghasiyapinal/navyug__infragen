@@ -44,7 +44,7 @@ export default function LocationsShowcase({ locations }) {
   return (
     <div className="locations-layout">
       <article className="location-hq" key={featured.city} ref={featuredRef} aria-live="polite">
-        <img src={featured.img} alt={`Navyug Infragen ${featured.city} unit`} style={featured.imgPos ? { objectPosition: featured.imgPos } : undefined} />
+        <img loading="lazy" decoding="async" src={featured.img} alt={`Navyug Infragen ${featured.city} unit`} style={featured.imgPos ? { objectPosition: featured.imgPos } : undefined} />
         {featured.badge && <span className="location-hq-badge">{featured.badge}</span>}
         <div className="location-hq-body">
           <span className="location-num">{featured.num}</span>

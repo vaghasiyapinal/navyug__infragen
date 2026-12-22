@@ -1,12 +1,13 @@
 import Link from 'next/link';
+import { withSocial } from '../../lib/seo';
 
-export const metadata = {
-  title: 'Services | RE Walls, Driveways & Footpaths, Highways, Fuel Stations',
-  description: 'Turnkey civil services by Navyug Infragen: Reinforced Earth (RE) retaining walls, driveways and footpaths, highway widening, and end-to-end fuel station (petrol pump) construction.',
+export const metadata = withSocial({
+  title: 'RE Walls, Highways & Fuel Station Services',
+  description: 'Turnkey civil services by Navyug Infragen: Reinforced Earth (RE) retaining walls, driveways, footpaths, highway works and fuel station construction.',
   alternates: {
     canonical: 'https://navyuginfragen.com/services',
   },
-};
+}, '/services', '/assets/images/manufacturing/material-handling-crane-truck.jpg');
 
 const Check = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
@@ -110,7 +111,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/images/retaining-wall/tiered-highway-wall.jpeg"
                 alt="RE retaining wall on highway bridge approach"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}
@@ -181,7 +182,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/images/gallery/heavy-duty-street-cobbles.jpeg"
                 alt="Driveways and footpaths paving"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}
@@ -225,7 +226,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div>
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/images/retaining-wall/subgrade-compaction.jpeg"
                 alt="Highway subgrade compaction"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}
