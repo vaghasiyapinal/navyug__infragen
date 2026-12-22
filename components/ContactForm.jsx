@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { COMPANY } from '../lib/company';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -98,7 +99,7 @@ export default function ContactForm() {
         success: true,
         needsActivation: false,
         error: '',
-        message: data.message || 'Thank you! Your inquiry has been sent to navyug.infragen@gmail.com.',
+        message: data.message || `Thank you! Your inquiry has been sent to ${COMPANY.email}.`,
       });
 
       // Clear inputs upon success
@@ -131,11 +132,25 @@ export default function ContactForm() {
     }
   };
 
+  const handleWhatsAppEnquiry = () => {
+    const lines = ['Hello Navyug Infragen, I have a project enquiry:'];
+    if (formData.name.trim()) lines.push(`Name: ${formData.name.trim()}`);
+    if (formData.company.trim()) lines.push(`Company: ${formData.company.trim()}`);
+    if (formData.email.trim()) lines.push(`Email: ${formData.email.trim()}`);
+    if (formData.phone.trim()) lines.push(`Phone: ${formData.phone.trim()}`);
+    if (formData.category.trim()) lines.push(`Requirement: ${formData.category.trim()}`);
+    if (formData.message.trim()) lines.push(`Details: ${formData.message.trim()}`);
+
+    const url = `https://wa.me/${COMPANY.whatsapp.number}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="contact-form-wrap">
       <h3 style={{ marginBottom: '0.5rem' }}>Corporate Project Inquiry &amp; Tender RFQ</h3>
       <p className="text-sm" style={{ marginBottom: '2rem' }}>
-        Inquiries are delivered directly to <strong>navyug.infragen@gmail.com</strong>.
+        Inquiries are delivered directly to{' '}
+        <a href={`mailto:${COMPANY.email}`} className="contact-form-email">{COMPANY.email}</a>.
       </p>
 
       <form
@@ -220,15 +235,14 @@ export default function ContactForm() {
             required
           >
             <option value="" disabled>Select Requirement Category</option>
-            <option value="Paver Blocks (M-30 to M-55 Grade Heavy Duty)">Paver Blocks (M-30 to M-55 Grade Heavy Duty)</option>
-            <option value="Kerb Stones & Highway Border Elements">Kerb Stones & Highway Border Elements</option>
-            <option value="RE Blocks (Bridge Retaining Walls Supply & Apply)">RE Blocks (Bridge Retaining Walls Supply & Apply)</option>
-            <option value="Fuel Station End-to-End Turnkey Construction">Fuel Station End-to-End Turnkey Construction</option>
-            <option value="Zero Cement / Uncarbon Pavers (Sustainable)">Zero Cement / Uncarbon Pavers (Sustainable)</option>
-            <option value="Red Clay Pavers (Eco-Sensitive Zones)">Red Clay Pavers (Eco-Sensitive Zones)</option>
-            <option value="Chequered & Tactile Tiles (Railway / Smart City)">Chequered & Tactile Tiles (Railway / Smart City)</option>
-            <option value="Ports & Container Yard Heavy-Duty Paving">Ports & Container Yard Heavy-Duty Paving</option>
-            <option value="General Procurement / Tender Inquiry">General Procurement / Tender Inquiry</option>
+            <option value="Paver Blocks">Paver Blocks</option>
+            <option value="Kerb Stones">Kerb Stones</option>
+            <option value="Cement / Terrazzo / Mosaic Tiles">Cement / Terrazzo / Mosaic Tiles</option>
+            <option value="Uncarbon Pavers">Uncarbon Pavers</option>
+            <option value="RE Walls">RE Walls</option>
+            <option value="Fuel Station Construction">Fuel Station Construction</option>
+            <option value="Highway & Infrastructure Projects">Highway &amp; Infrastructure Projects</option>
+            <option value="Other Enquiries">Other Enquiries</option>
           </select>
         </div>
 
@@ -288,6 +302,18 @@ export default function ContactForm() {
               </svg>
             </>
           )}
+        </button>
+
+        <button
+          type="button"
+          onClick={handleWhatsAppEnquiry}
+          className="btn-whatsapp"
+          disabled={status.loading}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.23-.37a9.86 9.86 0 0 1-1.51-5.26C2.17 6.45 6.61 2 12.06 2c2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.88 9.9Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+          </svg>
+          Send Enquiry via WhatsApp
         </button>
 
         <div ref={alertRef}>
@@ -359,7 +385,7 @@ export default function ContactForm() {
                 <div>
                   <strong>First-Time Inbox Verification Required:</strong>
                   <p style={{ margin: '0.35rem 0 0 0', color: '#1E3A8A' }}>
-                    FormSubmit has sent a 1-click verification email to <strong>navyug.infragen@gmail.com</strong> with the subject <em>&ldquo;FormSubmit: Please activate your form&rdquo;</em>.
+                    FormSubmit has sent a 1-click verification email to <a href={`mailto:${COMPANY.email}`} className="contact-form-email">{COMPANY.email}</a> with the subject <em>&ldquo;FormSubmit: Please activate your form&rdquo;</em>.
                   </p>
                   <p style={{ margin: '0.35rem 0 0 0', fontSize: '0.86rem', color: '#3B82F6' }}>
                     Please open your email (check Spam / Updates if not in Primary inbox) and click <strong>&ldquo;Activate Form&rdquo;</strong> once. Subsequent submissions will arrive directly in your inbox with no action required!

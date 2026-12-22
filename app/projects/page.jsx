@@ -38,7 +38,7 @@ export default function ProjectsPage() {
       location: 'Matheran, Maharashtra',
       title: 'ECO-FRIENDLY SUPPLY TO MATHERAN',
       description: 'Supplied eco-friendly red clay blocks for the entire Matheran region, supporting sustainable, low-carbon construction under the Make in India initiative.',
-      metric: 'Zero Cement Made • Low Carbon Footprint',
+      metric: 'Zero-Cement • Low Carbon Footprint',
     },
     {
       category: 'institutions',
@@ -189,7 +189,7 @@ export default function ProjectsPage() {
         <div className="container">
           <div className="section-header text-center">
             <div className="section-tag">02 / TRUSTED BY INDUSTRY LEADERS</div>
-            <h2>Our Prestigious Clientele</h2>
+            <h2>Our Esteemed Clients</h2>
             <p>Registered and approved supplier to India’s premier national petroleum giants, infrastructure conglomerates, defense authorities, and smart city developers.</p>
           </div>
 

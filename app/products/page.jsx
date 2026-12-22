@@ -12,7 +12,7 @@ export const metadata = {
 };
 
 const Check = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
 );
 
 function ProductCard({ product }) {
@@ -133,9 +133,9 @@ export default function ProductsPage() {
             <span className="breadcrumb-separator">/</span>
             <span className="breadcrumb-current">Products &amp; Solutions</span>
           </nav>
-          <h1 className="page-hero-title">Paving, Edging, Tiles &amp; Turnkey Fuel Station Solutions</h1>
+          <h1 className="page-hero-title">Paving, Edging, Cement Tiles &amp; Turnkey Fuel Station Solutions</h1>
           <p className="page-hero-desc">
-            Precision-molded Paving Solutions, Edging Solutions, and Cement, Terrazzo &amp; Mosaic Tiles manufactured with steel-mould accuracy and tested up to M-55 grade, alongside end-to-end contract-based fuel station erection.
+            Precision-molded Paving Solutions, Edging Solutions and Cement, Terrazzo &amp; Mosaic Tiles manufactured with steel-mould accuracy and tested up to M-55 grade, alongside end-to-end contract-based fuel station erection.
           </p>
           <div className="page-hero-badges">
             <span className="page-hero-pill highlight">ISI Certified (IS 15658)</span>

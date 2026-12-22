@@ -195,7 +195,7 @@ export default function InfrastructurePage() {
           <div className="section-header">
             <div className="section-tag">02 / QUALITY ASSURANCE</div>
             <h2>In-House Empirical Testing Laboratory</h2>
-            <p>Every single batch produced at Navyug Infragen undergoes rigorous empirical testing to ensure full compliance with ISI (IS 15658) and ISO-9001 standards.</p>
+            <p>Every single batch produced at Navyug Infragen undergoes rigorous empirical testing to ensure full compliance with ISI (IS 15658) and ISO 9001 standards.</p>
           </div>
 
           <div className="lab-tests-grid">
@@ -232,11 +232,11 @@ export default function InfrastructurePage() {
             </div>
             <div>
               <img
-                src="/assets/images/manufacturing/columbia-machine.jpeg"
-                alt="Columbia Machine Engineering Plant at Navyug"
+                src="/assets/images/manufacturing/automated-manufacturing-line.jpg"
+                alt="Automated block manufacturing line at Navyug Infragen"
                 style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-card)' }}
                 data-lightbox
-                data-caption="Automated Columbia Machine Engineering Production Line"
+                data-caption="Automated Block Manufacturing Line"
               />
             </div>
           </div>

@@ -16,6 +16,13 @@ const PhoneIcon = () => (
   </svg>
 );
 
+const MailIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <polyline points="3 7 12 13 21 7" />
+  </svg>
+);
+
 export default function ContactPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -101,48 +108,61 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="contact-quick">
+          <div className="contact-people-grid">
             {COMPANY.contacts.map((c) => (
-              <a className="contact-tile" href={`tel:${c.tel}`} key={c.tel}>
-                <span className="contact-tile-icon"><PhoneIcon /></span>
-                <span className="contact-tile-text">
-                  <span className="contact-tile-label">{c.name}</span>
-                  <span className="contact-tile-value">{c.phone}</span>
-                </span>
-              </a>
+              <div className="contact-card contact-person-card" key={c.tel}>
+                <div className="contact-person-header">
+                  <span className="contact-tile-icon"><PhoneIcon /></span>
+                  <div>
+                    <div className="contact-person-role">Direct Contact</div>
+                    <h4>{c.name}</h4>
+                  </div>
+                </div>
+                <div className="contact-person-links">
+                  <a className="contact-link-row" href={`tel:${c.tel}`}>
+                    <PhoneIcon />
+                    <span>{c.phone}</span>
+                  </a>
+                  <a className="contact-link-row" href={`mailto:${COMPANY.email}`}>
+                    <MailIcon />
+                    <span>{COMPANY.email}</span>
+                  </a>
+                </div>
+              </div>
             ))}
-            <a className="contact-tile" href={`mailto:${COMPANY.email}`}>
-              <span className="contact-tile-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <polyline points="3 7 12 13 21 7" />
-                </svg>
-              </span>
-              <span className="contact-tile-text">
-                <span className="contact-tile-label">Email</span>
-                <span className="contact-tile-value">{COMPANY.email}</span>
-              </span>
-            </a>
           </div>
-          <p className="contact-note">Response within 24 business hours &middot; Pan-India freight support</p>
+          <p className="contact-note">
+            Official Email:{' '}
+            <a href={`mailto:${COMPANY.email}`} className="contact-form-email">{COMPANY.email}</a>
+            {' '}&middot; Response within 24 business hours &middot; Pan-India freight support
+          </p>
 
           <div className="contact-grid contact-grid--page">
             <div className="contact-info-col">
-              <div className="contact-card">
-                <h4>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                  Manufacturing Facilities
-                </h4>
-                {COMPANY.addresses.map((a) => (
-                  <address className="contact-address" key={a.id}>
-                    <strong>{a.label}</strong>
+              {COMPANY.addresses.map((a) => (
+                <section className="contact-card" id={`location-${a.id}`} key={a.id} aria-label={a.label}>
+                  <h4>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    {a.label}
+                  </h4>
+                  <address className="contact-address">
                     {a.lines.map((l) => <span key={l}>{l}</span>)}
                   </address>
-                ))}
-              </div>
+                  {a.mapUrl && (
+                    <a
+                      href={a.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-address-map"
+                    >
+                      View on Google Maps &rarr;
+                    </a>
+                  )}
+                </section>
+              ))}
 
               <div className="contact-card">
                 <h4>
@@ -157,9 +177,9 @@ export default function ContactPage() {
                     ['Corporate Identity', COMPANY.legalName],
                     ['GSTIN', COMPANY.gstin],
                     ['Group of Companies', 'Hi Tech Engineers & Navyug Tiles'],
-                    ['Establishment', '1964 (64 Years of Expertise)'],
+                    ['Establishment', COMPANY.heritageStatement],
                     ['ISI Certification', 'CM/L - 7900132116 (IS 15658)'],
-                    ['Quality Standard', 'First ISO-9001 in Saurashtra Kutch'],
+                    ['Quality Standard', 'First ISO 9001 in Saurashtra Kutch'],
                   ].map(([term, value]) => (
                     <div key={term}>
                       <dt>{term}</dt>
@@ -183,7 +203,7 @@ export default function ContactPage() {
           <img src="/assets/images/branding/navyug-logo-closing.png" alt="Navyug Infragen Emblem" className="closing-logo" />
           <blockquote className="closing-quote">
             &ldquo;We turn creative ideas into reality, bringing innovation, precision, and commitment to every project we take on.
-            With 64 years of expertise, we create concrete products that are market-ready and future-responsible, ensuring every solution we deliver supports a sustainable tomorrow.&rdquo;
+            {' '}{COMPANY.heritageStatement}. We create concrete products that are market-ready and future-responsible, ensuring every solution we deliver supports a sustainable tomorrow.&rdquo;
           </blockquote>
           <div className="closing-tagline">
             INNOVATING CONCRETE. SUSTAINING FUTURES.

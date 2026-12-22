@@ -20,8 +20,8 @@ export default function Footer() {
               style={{ height: '48px', width: 'auto', backgroundColor: '#FFFFFF', padding: '4px 8px', borderRadius: '4px' }} 
             />
             <p>
-              <strong>Navyug Infragen Private Limited</strong><br />
-              Established in 1964. Manufacturer of high-quality paver blocks, kerb stones, and precast concrete infrastructure solutions.
+              <strong>{COMPANY.legalName}</strong><br />
+              {COMPANY.heritageStatement}. Manufacturer of high-quality paver blocks, kerb stones, and precast concrete infrastructure solutions.
             </p>
             <p style={{ color: 'var(--color-primary-light)', fontSize: '0.85rem', fontWeight: 600, marginTop: '0.75rem' }}>
               INNOVATING CONCRETE. SUSTAINING FUTURES.
@@ -63,9 +63,9 @@ export default function Footer() {
             </p>
             <p style={{ fontSize: '0.82rem', color: 'var(--color-gray-400)', marginBottom: '0.5rem' }}>
               <strong>Certifications:</strong><br />
-              First ISO-9001 in Saurashtra Kutch<br />
+              First ISO 9001 in Saurashtra Kutch<br />
               ISI Certified (IS 15658, CM/L - 7900132116)<br />
-              Startup India Recognized (Uncarbon Pavers)<br />
+              Startup India Recognized ({COMPANY.uncarbonProductName})<br />
               Udyog Bharati Award Winner
             </p>
           </div>
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <div>
-            &copy; 1964 &ndash; {new Date().getFullYear()} {COMPANY.legalName}. All Rights Reserved. &nbsp;|&nbsp; GSTIN: {COMPANY.gstin}
+            &copy; {COMPANY.foundedYear} &ndash; {new Date().getFullYear()} {COMPANY.legalName}. All Rights Reserved. &nbsp;|&nbsp; GSTIN: {COMPANY.gstin}
           </div>
           <div>
             Precast Concrete Products &amp; Infrastructure Solutions across India.

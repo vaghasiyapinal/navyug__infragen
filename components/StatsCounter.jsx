@@ -59,7 +59,7 @@ function StatItem({ target, suffix = '+', label }) {
 
 export default function StatsCounter() {
   const stats = [
-    { target: 400, suffix: '+', label: 'Petroleum Retail Outlets Driveway' },
+    { target: 400, suffix: '+', label: 'Petroleum Retail Outlet Driveways' },
     { target: 100, suffix: '+', label: 'Clients Served Across India' },
     { target: 40, suffix: '+', label: 'Public & Cultural Institutions' },
     { target: 35, suffix: '+', label: 'Railway Stations Supplied' },

@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const Check = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
 );
 
 export default function ServicesPage() {
@@ -32,7 +32,7 @@ export default function ServicesPage() {
       },
       {
         '@type': 'Service',
-        name: 'Supply & Apply of RE Blocks for Bridge Retaining Walls',
+        name: 'Supply and Installation of Reinforced Earth (RE) Walls for Bridge Retaining Walls',
         provider: { '@type': 'Organization', name: 'Navyug Infragen Private Limited' },
         serviceType: 'Bridge Retaining Wall Erection',
       },
@@ -177,7 +177,7 @@ export default function ServicesPage() {
                 Precision execution of commercial vehicular driveways, pedestrian walkways, hotel access ramps, and municipal promenades.
               </p>
               <div className="product-meta-list">
-                <div className="product-meta-item"><Check /><span>Over 400+ commercial driveways completed</span></div>
+                <div className="product-meta-item"><Check /><span>400+ commercial driveways completed</span></div>
               </div>
             </div>
             <div>
@@ -314,7 +314,7 @@ export default function ServicesPage() {
           <div className="cta-banner-box">
             <div>
               <span className="section-tag" style={{ color: 'var(--color-primary-light)' }}>PROJECT TENDERS &amp; CONTRACT PROCUREMENT</span>
-              <h2 style={{ color: '#FFFFFF', margin: '0.5rem 0 1rem' }}>Engage Our Turnkey Engineering Team</h2>
+              <h2 style={{ color: '#FFFFFF', margin: '0.5rem 0 1rem' }}>Engage with Our Turnkey Engineering Team</h2>
               <p style={{ color: 'var(--color-gray-300)', maxWidth: '650px', margin: 0 }}>
                 Partner with Navyug Infragen for highway packages, flyover RE retaining walls, or fuel station rollouts with guaranteed timeline delivery.
               </p>

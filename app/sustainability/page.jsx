@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { COMPANY } from '../../lib/company';
 
 export const metadata = {
-  title: 'Sustainability & Zero Cement Uncarbon Pavers | Green Infrastructure',
-  description: 'Pioneering green precast concrete: Startup India recognized Zero-Cement Uncarbon Pavers, Matheran eco-sensitive red clay pavers, industrial fly ash recycling, and stormwater permeable grass pavers.',
+  title: `Sustainability & ${COMPANY.uncarbonProductName} | Green Infrastructure`,
+  description: `Pioneering green precast concrete: Startup India recognized ${COMPANY.uncarbonProductName}, Matheran eco-sensitive red clay pavers, industrial fly ash recycling, and stormwater permeable grass pavers.`,
   alternates: {
     canonical: 'https://navyuginfragen.com/sustainability',
   },
@@ -17,7 +18,7 @@ export default function SustainabilityPage() {
         '@id': 'https://navyuginfragen.com/sustainability',
         url: 'https://navyuginfragen.com/sustainability',
         name: 'Sustainability & Green Concrete Innovation | Navyug Infragen',
-        description: 'Zero Cement Uncarbon Pavers, circular economy materials, and eco-sensitive infrastructure.',
+        description: `${COMPANY.uncarbonProductName}, circular economy materials, and eco-sensitive infrastructure.`,
       },
       {
         '@type': 'BreadcrumbList',
@@ -53,10 +54,10 @@ export default function SustainabilityPage() {
           </nav>
           <h1 className="page-hero-title">Building Today. Thinking Beyond Tomorrow.</h1>
           <p className="page-hero-desc">
-            Concrete accounts for approximately 8% of global carbon emissions. Navyug Infragen is pioneering zero-cement formulations and circular materials to decouple infrastructure growth from carbon intensity.
+            Concrete accounts for approximately 8% of global carbon emissions. Navyug Infragen develops zero-cement paving alternatives and recycled materials to help build strong infrastructure with far less carbon pollution.
           </p>
           <div className="page-hero-badges">
-            <span className="page-hero-pill highlight">Zero-Cement Uncarbon Pavers</span>
+            <span className="page-hero-pill highlight">{COMPANY.uncarbonProductName}</span>
             <span className="page-hero-pill">Startup India Recognized</span>
             <span className="page-hero-pill">Matheran Eco-Zone Supply</span>
             <span className="page-hero-pill">Thermal Fly Ash Valorization</span>
@@ -80,9 +81,9 @@ export default function SustainabilityPage() {
 
                 <div className="sustainability-pillars">
                   <div className="pillar-item">
-                    <div className="pillar-title">Zero Cement Paver Blocks</div>
+                    <div className="pillar-title">{COMPANY.uncarbonProductName}</div>
                     <div className="pillar-desc">
-                      Also known as <strong>&ldquo;Uncarbon Pavers&rdquo;</strong>, engineered without Portland cement, earning official Startup Certificate recognition from <strong>Startup India (Ministry of Commerce and Industry)</strong>.
+                      An innovative alternative to regular cement pavers, made with alternative binders and recycled industrial by-products to reduce dependence on Portland cement. Officially recognized by <strong>Startup India (Ministry of Commerce and Industry)</strong>.
                     </div>
                   </div>
 
@@ -112,9 +113,9 @@ export default function SustainabilityPage() {
               <div className="sustainability-media">
                 <img
                   src="/assets/images/projects/matheran-red-clay-terrace.jpeg"
-                  alt="Zero Cement Red Clay Pavers in Matheran"
+                  alt={`${COMPANY.uncarbonProductName} (Red Clay) in Matheran`}
                   data-lightbox
-                  data-caption="Matheran Eco-Friendly Supply - Zero Cement Red Clay Pavers"
+                  data-caption={`Matheran Eco-Friendly Supply - ${COMPANY.uncarbonProductName} (Red Clay)`}
                 />
               </div>
             </div>
@@ -192,10 +193,10 @@ export default function SustainabilityPage() {
               <div className="section-tag">03 / GOVERNMENT RECOGNITION</div>
               <h2>Recognized by Startup India (Ministry of Commerce &amp; Industry)</h2>
               <p className="text-lead" style={{ marginBottom: '1.5rem' }}>
-                Our scientific breakthrough in <strong>&ldquo;Zero Cement Paver Blocks&rdquo; (Uncarbon Pavers)</strong> received official recognition from the <strong>Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry, Government of India</strong>.
+                Our scientific breakthrough in <strong>{COMPANY.uncarbonProductName}</strong> received official recognition from the <strong>Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry, Government of India</strong>.
               </p>
               <p style={{ marginBottom: '1.5rem' }}>
-                By substituting industrial byproducts and activating geopolymer binders, our Uncarbon Pavers deliver compressive strength matching standard M-40 / M-50 concrete while drastically reducing embodied carbon.
+                In simple terms, {COMPANY.uncarbonProductName} are an innovative alternative to conventional cement-based paving. Developed using alternative binders and recycled industrial by-products, they reduce dependence on standard Portland cement while delivering the same M-40 / M-50 strength as regular heavy-duty concrete pavers — with far lower carbon emissions.
               </p>
               <p>
                 This technology is now being specified by green building councils, ESG-compliant corporate campuses, and municipal bodies striving toward net-zero targets.
@@ -211,7 +212,7 @@ export default function SustainabilityPage() {
 
             <div>
               <div className="startup-cert-preview" data-lightbox data-src="/assets/images/certifications/startup-india.jpeg" data-caption="Certificate of Recognition - Startup India (Ministry of Commerce and Industry)">
-                <img src="/assets/images/certifications/startup-india.jpeg" alt="Startup India Certificate of Recognition for Uncarbon Pavers" />
+                <img src="/assets/images/certifications/startup-india.jpeg" alt={`Startup India Certificate of Recognition for ${COMPANY.uncarbonProductName}`} />
                 <div className="cert-view-hint">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }}>
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
@@ -234,7 +235,7 @@ export default function SustainabilityPage() {
               <span className="section-tag" style={{ color: '#8CE893' }}>SUSTAINABLE PROCUREMENT</span>
               <h2 style={{ color: '#FFFFFF', margin: '0.5rem 0 1rem' }}>Looking to Reduce Your Project's Embodied Carbon?</h2>
               <p style={{ color: 'var(--color-gray-300)', maxWidth: '650px', margin: 0 }}>
-                Incorporate Navyug Infragen's Uncarbon Pavers, permeable grass blocks, or fly ash masonry units into your ESG specifications.
+                Incorporate Navyug Infragen&apos;s {COMPANY.uncarbonProductName}, permeable grass blocks, or fly ash masonry units into your ESG specifications.
               </p>
             </div>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>

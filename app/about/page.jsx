@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import StatsCounter from '../../components/StatsCounter';
+import { COMPANY } from '../../lib/company';
 
 export const metadata = {
-  title: 'About Us | 60+ Years Precast Engineering Heritage',
-  description: 'Established in 1964, Navyug Infragen is a premier Indian manufacturer of precast concrete products, paver blocks, and kerb stones with units in Morbi and Ahmedabad.',
+  title: `About Us | ${COMPANY.heritageStatement}`,
+  description: `${COMPANY.heritageStatement}. Navyug Infragen is a premier Indian manufacturer of precast concrete products, paver blocks, and kerb stones with units in Morbi and Ahmedabad.`,
   alternates: {
     canonical: 'https://navyuginfragen.com/about',
   },
@@ -18,7 +19,7 @@ export default function AboutPage() {
         '@id': 'https://navyuginfragen.com/about',
         url: 'https://navyuginfragen.com/about',
         name: 'About Us | Navyug Infragen Private Limited',
-        description: 'Company history, mission, vision, core values, accreditations, and achievements of Navyug Infragen since 1964.',
+        description: `Company history, mission, vision, core values, accreditations, and achievements of Navyug Infragen. ${COMPANY.heritageStatement}.`,
       },
       {
         '@type': 'BreadcrumbList',
@@ -52,14 +53,14 @@ export default function AboutPage() {
             <span className="breadcrumb-separator">/</span>
             <span className="breadcrumb-current">About Us</span>
           </nav>
-          <h1 className="page-hero-title">Six Decades of Engineering Rigor &amp; Concrete Leadership</h1>
+          <h1 className="page-hero-title">Over Six Decades of Engineering Rigor &amp; Concrete Leadership</h1>
           <p className="page-hero-desc">
-            Founded in 1964, Navyug Infragen has built an indelible legacy of manufacturing precision, national infrastructure partnerships, and groundbreaking sustainable materials across India.
+            {COMPANY.heritageStatement}. Navyug Infragen has built an indelible legacy of manufacturing precision, national infrastructure partnerships, and groundbreaking sustainable materials across India.
           </p>
           <div className="page-hero-badges">
-            <span className="page-hero-pill highlight">Established 1964</span>
+            <span className="page-hero-pill highlight">{COMPANY.heritageStatement}</span>
             <span className="page-hero-pill">Morbi &amp; Ahmedabad Plants</span>
-            <span className="page-hero-pill">First ISO-9001 in Region</span>
+            <span className="page-hero-pill">First ISO 9001 in Region</span>
             <span className="page-hero-pill">ISI Certified (IS 15658)</span>
           </div>
         </div>
@@ -73,12 +74,12 @@ export default function AboutPage() {
           <div className="about-grid">
             <div className="about-text-col">
               <div className="section-tag">01 / OUR STORY</div>
-              <h2>Pioneering Precast Concrete &amp; Infrastructure Since 1964</h2>
+              <h2>Pioneering Precast Concrete &amp; Infrastructure</h2>
 
               <div className="heritage-highlight">
-                <div className="heritage-year">1964</div>
+                <div className="heritage-year">{COMPANY.foundedYear}</div>
                 <div className="heritage-caption">
-                  Established six decades ago, leading the transformation of India’s built environment with uncompromising quality and engineering rigor.
+                  {COMPANY.heritageStatement}.
                 </div>
               </div>
 
@@ -89,13 +90,13 @@ export default function AboutPage() {
                 Today, <strong>Navyug Infragen</strong> is a leading and trusted manufacturer of high-quality paver blocks, kerb stones, and cement-concrete products with world-class manufacturing units strategically located in <strong>Morbi and Ahmedabad</strong>, Gujarat.
               </p>
               <p>
-                Our products are renowned across India for superior durability, structural consistency, and on-schedule nationwide delivery. Both manufacturing units maintain the highest industrial standards, including <strong>fully equipped in-house testing laboratories</strong>, <strong>ISI certification (IS 15658)</strong>, and <strong>ISO-9001 certification</strong>, coupled with stringent safety protocols for our workforce.
+                Our products are renowned across India for superior durability, structural consistency, and on-schedule nationwide delivery. Both manufacturing units maintain the highest industrial standards, including <strong>fully equipped in-house testing laboratories</strong>, <strong>ISI certification (IS 15658)</strong>, and <strong>ISO 9001 certification</strong>, coupled with stringent safety protocols for our workforce.
               </p>
               <p>
                 Building upon our precast manufacturing leadership, we have expanded extensively into <strong>civil contract-based project services</strong>. Today, our teams execute turnkey fuel station construction, highway widening, container freight station yards, and large-scale Reinforced Earth (RE) retaining wall installations for India’s top infrastructure developers and petroleum corporations.
               </p>
               <p>
-                We remain deeply committed to sustainability, pioneering <strong>Zero Cement Uncarbon Pavers recognized by Startup India</strong>, eco-friendly red clay formulations, and permeable grass pavers to build resilient, climate-conscious cities.
+                We remain deeply committed to sustainability, pioneering <strong>{COMPANY.uncarbonProductName} recognized by Startup India</strong>, eco-friendly red clay formulations, and permeable grass pavers to build resilient, climate-conscious cities.
               </p>
 
               <div className="group-companies-bar">
@@ -178,7 +179,7 @@ export default function AboutPage() {
                 <div className="value-card">
                   <div className="value-num">VALUE / 02</div>
                   <h4>INNOVATION</h4>
-                  <p>Continuously pushing material science forward through zero-cement geopolymer mixes and heavy-duty industrial machinery.</p>
+                  <p>Continuously pushing paving innovation forward with zero-cement mixes made from alternative binders and modern heavy-duty machinery.</p>
                 </div>
 
                 <div className="value-card">
@@ -208,7 +209,7 @@ export default function AboutPage() {
               <div className="section-tag">03 / CREDIBILITY &amp; ACCREDITATION</div>
               <h2>Accreditations &amp; National Recognition</h2>
               <p className="text-lead" style={{ marginBottom: '1.5rem' }}>
-                We are proudly the <strong>first ISO-9001 as well as ISI certified</strong> pre-cast concrete manufacturer in the Saurashtra and Kutch region.
+                We are proudly the <strong>first ISO 9001 as well as ISI certified</strong> pre-cast concrete manufacturer in the Saurashtra and Kutch region.
               </p>
               <p style={{ marginBottom: '1.5rem' }}>
                 We have also been proud recipients of the prestigious <strong>Udyog Bharati Award</strong>, acknowledging our contributions to industrial development and rural employment, and are officially registered as an <strong>MSME Manufacturing Enterprise</strong> under the Ministry of Micro, Small and Medium Enterprises, Government of India (<strong>Udyam No: UDYAM-GJ-01-0532849</strong>, FY 2026&ndash;27).
@@ -237,9 +238,9 @@ export default function AboutPage() {
                     src="/assets/images/certifications/iso-9000.png"
                     alt="ISO 9000 Quality Management"
                     data-lightbox
-                    data-caption="ISO-9001 Quality Management Certification"
+                    data-caption="ISO 9001 Quality Management Certification"
                   />
-                  <h4>ISO-9001</h4>
+                  <h4>ISO 9001</h4>
                   <p>Quality Management</p>
                   <span className="text-xs" style={{ color: 'var(--color-text-muted)', marginTop: '0.25rem' }}>
                     First in Saurashtra Kutch
@@ -284,7 +285,7 @@ export default function AboutPage() {
               >
                 <img
                   src="/assets/images/certifications/startup-india.jpeg"
-                  alt="Startup India Certificate of Recognition for Uncarbon Pavers"
+                  alt={`Startup India Certificate of Recognition for ${COMPANY.uncarbonProductName}`}
                 />
                 <div className="cert-view-hint">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }}>
@@ -376,7 +377,7 @@ export default function AboutPage() {
               <div className="achievement-badge">ACHIEVEMENT / 03</div>
               <h3>INNOVATION IN SUSTAINABILITY</h3>
               <p>
-                Pioneered &ldquo;Zero Cement Paver Blocks&rdquo; (Uncarbon Pavers), drastically mitigating embodied carbon. Recognized officially by Startup India under the Ministry of Commerce and Industry.
+                Pioneered <strong>{COMPANY.uncarbonProductName}</strong> — an innovative alternative to regular cement pavers made with alternative binders and recycled industrial by-products to lower carbon emissions. Recognized officially by Startup India under the Ministry of Commerce and Industry.
               </p>
             </div>
 

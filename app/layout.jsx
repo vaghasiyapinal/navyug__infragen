@@ -7,14 +7,16 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import LightboxModal from '../components/LightboxModal';
 import SampleRequestModal from '../components/SampleRequestModal';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+import { COMPANY } from '../lib/company';
 
 export const metadata = {
   metadataBase: new URL('https://navyuginfragen.com'),
   title: {
-    default: 'Navyug Infragen | Precast Concrete Products & Infrastructure Solutions (Since 1964)',
+    default: `Navyug Infragen | Precast Concrete Products & Infrastructure Solutions (${COMPANY.heritageStatement})`,
     template: '%s | Navyug Infragen',
   },
-  description: 'Established in 1964, Navyug Infragen is a premier Indian manufacturer of high-strength precast concrete products, paver blocks, and turnkey civil infrastructure solutions with units in Morbi and Ahmedabad.',
+  description: `${COMPANY.heritageStatement}. Navyug Infragen is a premier Indian manufacturer of high-strength precast concrete products, paver blocks, and turnkey civil infrastructure solutions with units in Morbi and Ahmedabad.`,
   keywords: [
     'Navyug Infragen',
     'precast concrete',
@@ -35,7 +37,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Navyug Infragen | Precast Concrete Products & Infrastructure Solutions',
-    description: 'Innovating Concrete. Sustaining Futures. 64 years of precast engineering excellence across India.',
+    description: `Innovating Concrete. Sustaining Futures. ${COMPANY.heritageStatement}.`,
     url: 'https://navyuginfragen.com',
     siteName: 'Navyug Infragen',
     images: [
@@ -52,7 +54,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Navyug Infragen | Precast Concrete Products',
-    description: 'Innovating Concrete. Sustaining Futures. 64 years of precast engineering excellence across India.',
+    description: `Innovating Concrete. Sustaining Futures. ${COMPANY.heritageStatement}.`,
     images: ['/assets/images/branding/navyug-logo-full.jpeg'],
   },
 };
@@ -76,6 +78,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <LightboxModal />
         <SampleRequestModal />
+        <WhatsAppFloat />
       </body>
     </html>
   );
