@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 function StatItem({ target, suffix = '+', label }) {
-  const [count, setCount] = useState(0);
+  // Starts at the real number, so it is correct even before scripts run.
+  const [count, setCount] = useState(target);
   const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef(null);
 
   useEffect(() => {
+    // Scripts are running: restart from 0 so the number counts up when it scrolls into view.
+    setCount(0);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

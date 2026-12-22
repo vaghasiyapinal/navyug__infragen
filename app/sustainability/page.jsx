@@ -54,7 +54,7 @@ export default function SustainabilityPage() {
           </nav>
           <h1 className="page-hero-title">Building Today. Thinking Beyond Tomorrow.</h1>
           <p className="page-hero-desc">
-            Concrete accounts for approximately 8% of global carbon emissions. Navyug Infragen develops zero-cement paving alternatives and recycled materials to help build strong infrastructure with far less carbon pollution.
+            Concrete accounts for approximately 8% of global carbon emissions. Navyug Infragen develops Zero Cement Made paving alternatives and recycled materials to help build strong infrastructure with far less carbon pollution.
           </p>
           <div className="page-hero-badges">
             <span className="page-hero-pill highlight">{COMPANY.uncarbonProductName}</span>
@@ -76,7 +76,7 @@ export default function SustainabilityPage() {
                 <div className="section-tag" style={{ color: '#8CE893' }}>01 / SUSTAINABLE MANUFACTURING</div>
                 <h2>RADICAL CARBON REDUCTION IN PRECAST INFRASTRUCTURE</h2>
                 <p>
-                  Navyug Infragen is actively pioneering environmentally responsible construction materials to lower the carbon footprint of India’s growing infrastructure. Our breakthroughs in zero-cement formulations and circular materials directly address climate sustainability.
+                  Navyug Infragen is actively pioneering environmentally responsible construction materials to lower the carbon footprint of India’s growing infrastructure. Our breakthroughs in Zero Cement Made formulations and circular materials directly address climate sustainability.
                 </p>
 
                 <div className="sustainability-pillars">

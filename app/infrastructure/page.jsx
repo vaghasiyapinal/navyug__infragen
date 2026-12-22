@@ -14,7 +14,7 @@ const locations = [
   {
     num: '01',
     city: 'Ahmedabad',
-    img: '/assets/images/about/factory-exterior.jpeg',
+    img: '/assets/images/manufacturing/ahmedabad-plant.jpg',
     badge: 'Head Office',
     state: 'Gujarat',
     tag: 'Head Office & Manufacturing Unit',
@@ -23,7 +23,8 @@ const locations = [
   {
     num: '02',
     city: 'Morbi',
-    img: '/assets/images/manufacturing/factory-complex.jpeg',
+    img: '/assets/images/manufacturing/morbi-plant.jpg',
+    imgPos: '78% 50%',
     state: 'Gujarat',
     tag: 'Manufacturing Unit',
     desc: 'State-of-the-art automated block plants and heavy Columbia Machine production lines.',
@@ -31,7 +32,7 @@ const locations = [
   {
     num: '03',
     city: 'Indore',
-    img: '/assets/images/manufacturing/assembly-shed.jpeg',
+    img: '/assets/images/manufacturing/indore-unit-production.jpg',
     state: 'Madhya Pradesh',
     tag: 'Regional Unit',
     desc: 'Serving precast supply and project execution across Madhya Pradesh and central India.',
@@ -39,7 +40,7 @@ const locations = [
   {
     num: '04',
     city: 'Jodhpur',
-    img: '/assets/images/retaining-wall/long-retaining-wall.jpeg',
+    img: '/assets/images/manufacturing/jodhpur-unit-dispatch.jpg',
     state: 'Rajasthan',
     tag: 'Regional Unit',
     desc: 'Supporting highway, RE wall and paving projects across western Rajasthan.',
@@ -47,7 +48,8 @@ const locations = [
   {
     num: '05',
     city: 'Bhilwara',
-    img: '/assets/images/manufacturing/material-hoppers.jpeg',
+    img: '/assets/images/manufacturing/bhilwara-unit-yard.jpg',
+    imgPos: '58% 50%',
     state: 'Rajasthan',
     tag: 'Regional Unit',
     desc: 'Supporting supply and site execution for projects across central and southern Rajasthan.',
@@ -101,10 +103,10 @@ const mfgGallery = [
   { img: 'automated-paver-line.jpeg', caption: 'Continuous Automated Paver Molding Line', label: 'Automated Paver Molding Line' },
   { img: 'curb-stone-curing.jpeg', caption: 'Kerb Stone Hydraulic Press & Racking', label: 'Kerb Stone Hydraulic Racks' },
   { img: 'dual-color-demolding.jpeg', caption: 'Dual-Color Precision Demolding Process', label: 'Dual-Color Demolding Line' },
-  { img: 'stacked-pallets-yard.jpeg', caption: 'Finished Stock Stacking & Curing Yard', label: 'Finished Pallet Curing Yard' },
+  { img: 'finished-pallet-curing.jpg', caption: 'Finished Stock Stacking & Water Curing Yard', label: 'Finished Pallet Curing Yard', pos: 'center 8%' },
   { img: 'crane-dispatch-loading.jpeg', caption: 'Heavy Mobile Crane Fleet Loading for Nationwide Dispatch', label: 'Heavy Crane Logistics Dispatch' },
-  { img: 'plant-mixing-floor.jpeg', caption: 'Raw Material Batching & Mixing Floor', label: 'Material Batching Floor' },
-  { img: 'rotary-casting-table.jpeg', caption: 'Rotary Vibro-Casting Station', label: 'Rotary Vibro-Casting Table' },
+  { img: 'material-batching-floor.jpg', caption: 'Raw Material Batching & Mixing Floor', label: 'Material Batching Floor' },
+  { img: 'rotary-casting-table.jpg', caption: 'Rotary Vibro-Casting Station', label: 'Rotary Vibro-Casting Table' },
   { img: 'conveyor-feed.jpeg', caption: 'High-Speed Conveyor Aggregate Feed System', label: 'High-Speed Conveyor System' },
 ];
 
@@ -244,7 +246,7 @@ export default function InfrastructurePage() {
           <div className="mfg-gallery-grid">
             {mfgGallery.map((m) => (
               <div className="mfg-item" key={m.img} data-lightbox data-src={`/assets/images/manufacturing/${m.img}`} data-caption={m.caption}>
-                <img src={`/assets/images/manufacturing/${m.img}`} alt={m.label} loading="lazy" />
+                <img src={`/assets/images/manufacturing/${m.img}`} alt={m.label} loading="lazy" style={m.pos ? { objectPosition: m.pos } : undefined} />
                 <div className="mfg-caption-overlay">{m.label}</div>
               </div>
             ))}

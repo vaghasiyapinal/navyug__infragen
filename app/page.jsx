@@ -216,7 +216,7 @@ export default function HomePage() {
             <div className="product-card">
               <div className="product-media" data-lightbox data-src="/assets/images/projects/matheran-red-clay-pathway.jpeg" data-caption={COMPANY.uncarbonProductName}>
                 <img src="/assets/images/projects/matheran-red-clay-pathway.jpeg" alt={COMPANY.uncarbonProductName} loading="lazy" />
-                <span className="product-badge eco">Zero-Cement</span>
+                <span className="product-badge eco">Zero Cement Made</span>
               </div>
               <div className="product-info">
                 <h3>{COMPANY.uncarbonProductName}</h3>
@@ -255,7 +255,7 @@ export default function HomePage() {
                 <div className="section-tag" style={{ color: '#8CE893' }}>03 / CLIMATE INNOVATION</div>
                 <h2>BUILDING TODAY.<br />THINKING BEYOND TOMORROW.</h2>
                 <p>
-                  Navyug Infragen is actively pioneering environmentally responsible construction materials to lower the carbon footprint of India’s growing infrastructure. Our breakthroughs in zero-cement formulations and circular materials directly address climate sustainability.
+                  Navyug Infragen is actively pioneering environmentally responsible construction materials to lower the carbon footprint of India’s growing infrastructure. Our breakthroughs in Zero Cement Made formulations and circular materials directly address climate sustainability.
                 </p>
                 <div style={{ marginTop: '1.5rem' }}>
                   <Link href="/sustainability" className="btn btn-outline-white">
@@ -290,7 +290,7 @@ export default function HomePage() {
               <div className="section-tag">04 / CREDIBILITY &amp; ACCREDITATION</div>
               <h2>Awards &amp; Accreditations</h2>
               <p className="text-lead" style={{ marginBottom: '1.5rem' }}>
-                We are proudly the <strong>first ISO 9001 as well as ISI certified</strong> pre-cast concrete in Saurashtra Kutch region.
+                We are proudly the <strong>first ISO 9001 as well as ISI certified</strong> precast concrete in Saurashtra Kutch region.
               </p>
               <p style={{ marginBottom: '2rem' }}>
                 Recipients of the prestigious <strong>Udyog Bharati Award</strong>, operating with one of the <strong>largest production capacities in West Gujarat</strong>.

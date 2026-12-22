@@ -179,7 +179,7 @@ export default function AboutPage() {
                 <div className="value-card">
                   <div className="value-num">VALUE / 02</div>
                   <h4>INNOVATION</h4>
-                  <p>Continuously pushing paving innovation forward with zero-cement mixes made from alternative binders and modern heavy-duty machinery.</p>
+                  <p>Continuously pushing paving innovation forward with Zero Cement Made pavers using alternative binders and modern heavy-duty machinery.</p>
                 </div>
 
                 <div className="value-card">
@@ -209,7 +209,7 @@ export default function AboutPage() {
               <div className="section-tag">03 / CREDIBILITY &amp; ACCREDITATION</div>
               <h2>Accreditations &amp; National Recognition</h2>
               <p className="text-lead" style={{ marginBottom: '1.5rem' }}>
-                We are proudly the <strong>first ISO 9001 as well as ISI certified</strong> pre-cast concrete manufacturer in the Saurashtra and Kutch region.
+                We are proudly the <strong>first ISO 9001 as well as ISI certified</strong> precast concrete manufacturer in the Saurashtra and Kutch region.
               </p>
               <p style={{ marginBottom: '1.5rem' }}>
                 We have also been proud recipients of the prestigious <strong>Udyog Bharati Award</strong>, acknowledging our contributions to industrial development and rural employment, and are officially registered as an <strong>MSME Manufacturing Enterprise</strong> under the Ministry of Micro, Small and Medium Enterprises, Government of India (<strong>Udyam No: UDYAM-GJ-01-0532849</strong>, FY 2026&ndash;27).

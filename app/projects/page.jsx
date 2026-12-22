@@ -38,11 +38,11 @@ export default function ProjectsPage() {
       location: 'Matheran, Maharashtra',
       title: 'ECO-FRIENDLY SUPPLY TO MATHERAN',
       description: 'Supplied eco-friendly red clay blocks for the entire Matheran region, supporting sustainable, low-carbon construction under the Make in India initiative.',
-      metric: 'Zero-Cement • Low Carbon Footprint',
+      metric: 'Zero Cement Made • Low Carbon Footprint',
     },
     {
       category: 'institutions',
-      image: '/assets/images/manufacturing/stacked-pallets-yard.jpeg',
+      image: '/assets/images/gallery/renuka-sugar-plant.jpg',
       badge: 'Industrial Mega-Project',
       location: 'Kutch, Gujarat • 2015',
       title: 'RENUKA SUGAR - KUTCH (LANDMARK PROJECT)',
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
     },
     {
       category: 'institutions',
-      image: '/assets/images/gallery/grid-tree-basin-paving.jpeg',
+      image: '/assets/images/gallery/dholera-smart-city-promenade.jpg',
       badge: 'Smart City',
       location: 'Dholera, Gujarat',
       title: 'DHOLERA SMART CITY',
@@ -114,7 +114,7 @@ export default function ProjectsPage() {
     },
     {
       category: 'institutions',
-      image: '/assets/images/gallery/star-gateway-entrance.jpeg',
+      image: '/assets/images/gallery/railway-tactile-tiles.jpg',
       badge: 'Indian Railways',
       location: '31 Railway Stations Across India',
       title: 'RAILWAY STATIONS (INCLUSIVE INFRASTRUCTURE)',
@@ -280,7 +280,7 @@ export default function ProjectsPage() {
           <div className="section-header">
             <div className="section-tag">03 / APPLICATION GALLERY</div>
             <h2>Specialized Project Applications &amp; Finishes</h2>
-            <p>Highlighting specialized architectural pavers, curvilinear cobblestone courtyards, zero-cement red clay ecological trails, and expansive container ports.</p>
+            <p>Highlighting specialized architectural pavers, curvilinear cobblestone courtyards, Zero Cement Made red clay ecological trails, and expansive container ports.</p>
           </div>
 
           <div className="gallery-masonry">

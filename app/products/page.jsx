@@ -83,7 +83,7 @@ export default function ProductsPage() {
         '@id': 'https://navyuginfragen.com/products',
         url: 'https://navyuginfragen.com/products',
         name: 'Precast Concrete Products Portfolio | Navyug Infragen',
-        description: 'Comprehensive precast concrete and zero-cement sustainable paving solutions.',
+        description: 'Comprehensive precast concrete and Zero Cement Made sustainable paving solutions.',
       },
       {
         '@type': 'BreadcrumbList',
